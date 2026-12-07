@@ -39,6 +39,7 @@
 #include "homunculus.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
+#include "seasonal.hpp"
 #include "log.hpp"
 #include "mapreg.hpp"
 #include "mercenary.hpp"
@@ -5042,6 +5043,7 @@ void MapServer::finalize(){
 	chrif_flush_fifo();
 
 	do_final_atcommand();
+	SEASONAL_SYSTEM.finalize();
 	do_final_battle();
 	do_final_chrif();
 	do_final_clan();
@@ -5418,6 +5420,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	map_do_init_msg();
 	do_init_path();
 	do_init_atcommand();
+	SEASONAL_SYSTEM.init();
 	do_init_battle();
 	do_init_instance();
 	do_init_chrif();

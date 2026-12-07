@@ -148,4 +148,7 @@ extern bool seasonal_renewal_lvmg_enabled;
 extern bool seasonal_renewal_aspd_enabled;
 extern bool seasonal_renewal_stat_enabled;
 
+// Atcommand initialization
+void seasonal_atcommand_init(void);
+
 #endif // MAP_SEASONAL_HPP

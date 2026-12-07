@@ -54,6 +54,7 @@
 #include "storage.hpp"
 #include "trade.hpp"
 #include "vending.hpp"
+#include "seasonal.hpp"
 
 using namespace rathena;
 
@@ -12175,6 +12176,7 @@ void atcommand_doload(void) {
 
 void do_init_atcommand(void) {
 	atcommand_doload();
+	seasonal_atcommand_init();
 }
 
 void do_final_atcommand(void) {
