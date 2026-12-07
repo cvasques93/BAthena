@@ -1,49 +1,79 @@
-//===== rAthena Script =======================================
-//= Reset NPC
+//===== BAthena Script =======================================
+//= NPC de Reset (Stat/Skill Reset)
+//===== By: ==================================================
+//= Euphy (Original) | BAthena Team (Tradução PT-BR)
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= BAthena Project
 //===== Description: =========================================
-//= Resets skills, stats, or both.
-//===== Additional Comments: =================================
-//= 1.0 First Version
-//= 1.1 Optimized for the greater good. [Kisuka]
-//= 1.2 Cleaning [Euphy]
-//= 1.3 All statuses removed upon skill reset. [Euphy]
-//= 1.4 Compressed Script, Added limit use option [Stolao]
-//=	Changed set -> setarray, Improved text with F_InsertPlural
-//= 1.5 Added sc_end_class to reset related status changes [sader1992]
+//= Reseta status e/ou skills do jogador.
 //============================================================
-prontera,150,193,4	script	Reset Girl	124,{
-	//	 		Skills,	Stats,	Both,	Limit
-	setarray .@Reset,	5000,	5000,	9000,	0;
-	mes "[Reset Girl]";
-	if(.@Reset[3] && reset_limit > .@Reset[3]) {
-		mes "Sorry you can only reset "+callfunc("F_InsertPlural",.@Reset[3],"time")+" in your life.";
-		close;
-	}
-	mes "I am the Reset Girl.";
-	mes "Reset Stats: "+ callfunc("F_InsertComma",.@Reset[1]) +"z";
-	mes "Reset Skills: "+ callfunc("F_InsertComma",.@Reset[0]) +"z";
-	mes "Reset Both: "+ callfunc("F_InsertComma",.@Reset[2]) +"z";
-	if(.@Reset[3]) mes "You may only reset "+callfunc("F_InsertPlural",.@Reset[3],"time")+", so use "+((.@Reset[3]>1)?"them":"it")+" wisely.";
-	mes "Please select the service you want:";
+
+prontera,156,191,6	script	NPC de Reset	123,{
+	mes "[NPC de Reset]";
+	mes "Olá! Eu posso resetar seus status e skills.";
+	mes "O que você gostaria de resetar?";
+
+	.@menu$ = "Resetar Status:Resetar Skills:Resetar Tudo:Cancelar";
 	next;
-	set .@i,(select("^FF3355Reset Skills:Reset Stats:Reset Both^000000:Cancel"));
-	if(.@i > 3) close;
-	mes "[Reset Girl]";
-	if (Zeny < .@Reset[.@i-1]) {
-		mes "Sorry, you don't have enough Zeny.";
+	switch(select(.@menu$)) {
+	case 1: // Reset Status
+		mes "[NPC de Reset]";
+		mes "Tem certeza que quer resetar seus STATUS?";
+		mes "Isso vai custar ^0000FF"+.@StatResetCost+"^000000 Zeny.";
+		next;
+		if (select("Sim:Não") == 2) close;
+		if (Zeny < .@StatResetCost) {
+			mes "[NPC de Reset]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= .@StatResetCost;
+		resetstatus;
+		mes "[NPC de Reset]";
+		mes "Seus status foram resetados!";
+		close;
+	case 2: // Reset Skills
+		mes "[NPC de Reset]";
+		mes "Tem certeza que quer resetar suas SKILLS?";
+		mes "Isso vai custar ^0000FF"+.@SkillResetCost+"^000000 Zeny.";
+		next;
+		if (select("Sim:Não") == 2) close;
+		if (Zeny < .@SkillResetCost) {
+			mes "[NPC de Reset]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= .@SkillResetCost;
+		resetskill;
+		mes "[NPC de Reset]";
+		mes "Suas skills foram resetadas!";
+		close;
+	case 3: // Reset Tudo
+		mes "[NPC de Reset]";
+		mes "Tem CERTEZA que quer resetar STATUS E SKILLS?";
+		mes "Isso vai custar ^0000FF"+(.@StatResetCost+.@SkillResetCost)+"^000000 Zeny.";
+		next;
+		if (select("Sim:Não") == 2) close;
+		if (Zeny < .@StatResetCost+.@SkillResetCost) {
+			mes "[NPC de Reset]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= .@StatResetCost+.@SkillResetCost;
+		resetstatus;
+		resetskill;
+		mes "[NPC de Reset]";
+		mes "Status e Skills resetados com sucesso!";
+		close;
+	case 4:
 		close;
 	}
-	if(.@Reset[3]){
-		mes "You can only reset "+callfunc("F_InsertPlural",.@Reset[3],"time")+" in your life, are you sure?";
-		if(select("Let me think:That's fine") == 1) close;
-	}
-	set Zeny, Zeny-.@Reset[.@i-1];
-	if(.@i&1){
-		sc_end_class;
-		ResetSkill;
-	}
-	if(.@i&2) ResetStatus;
-	mes "There you go!";
-	if(.@Reset[3]) set reset_limit,reset_limit + 1;
-	close;
+}
+
+OnInit:
+	set .@StatResetCost, 50000;	// Custo para resetar status
+	set .@SkillResetCost, 50000;	// Custo para resetar skills
+	end;
 }

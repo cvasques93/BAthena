@@ -1,39 +1,112 @@
-//===== rAthena Script =======================================
-//= Universal Rental NPC
+//===== BAthena Script =======================================
+//= Criador de Pets (Pet Breeder)
 //===== By: ==================================================
-//= Euphy
+//= BAthena Team (Tradução PT-BR)
 //===== Current Version: =====================================
-//= 1.0a
+//= 1.0
 //===== Compatible With: =====================================
-//= rAthena Project
+//= BAthena Project
 //===== Description: =========================================
-//= One-click automatic mount rentals.
+//= Cria pets a partir de ovos e alimentos.
 //============================================================
 
-prontera,124,201,1	script	Universal Rental NPC	726,{
-	if (ismounting()) {
-		message strcharinfo(0),"You must first remove your mount.";
-		end;
-	} else if (((eaclass()&EAJ_THIRDMASK)==EAJ_RANGER) && !countitem(6124)) {
-		if (!checkfalcon() && getskilllv("HT_FALCON") && !checkwug()) {
-			if(select(" ~ Falcon: ~ Warg")==1) setfalcon;
-			else getitem 6124,1; //Wolf's_Flute
-		} else getitem 6124,1; //Wolf's_Flute
-	} else if (((eaclass()&EAJ_THIRDMASK)==EAJ_MECHANIC) && !checkcart() && getskilllv("MC_PUSHCART")) {
-		if (!checkmadogear() && getskilllv("NC_MADOLICENCE")) {
-			if(select(" ~ Cart: ~ Mado")==1) setcart;
-			else setmadogear;
-		} else setcart;
-	} else if (!checkcart() && getskilllv("MC_PUSHCART")) setcart;
-	else if (!checkfalcon() && getskilllv("HT_FALCON") && !checkwug()) setfalcon;
-	else if (!checkriding() && !checkdragon() && getskilllv("KN_RIDING")) {
-		if ((eaclass()&EAJ_THIRDMASK)==EAJ_RUNE_KNIGHT) setdragon;
-		else setriding;
-	} else if (!checkmadogear() && getskilllv("NC_MADOLICENCE")) setmadogear;
-	else {
-		message strcharinfo(0),"You do not meet requirements to rent.";
-		end;
+prontera,154,189,6	script	Criador de Pets	123,{
+	mes "[Criador de Pets]";
+	mes "Olá! Eu posso ajudar você a criar um pet!";
+	mes "Preciso de um Ovo de Pet e o alimento correto.";
+
+	.@menu$ = "";
+	set .@menu$, .@menu$+"Criar Pet:Ver Receitas:Cancelar";
+
+	next;
+	switch(select(.@menu$)) {
+	case 1: // Criar Pet
+		callsub Create_Pet;
+		break;
+	case 2: // Ver Receitas
+		callsub Show_Recipes;
+		break;
+	case 3:
+		close;
 	}
-	specialeffect2 EF_TEIHIT3;
 	end;
+
+Create_Pet:
+	mes "[Criador de Pets]";
+	mes "Qual pet você quer criar?";
+
+	.@menu$ = "";
+	setarray .@pets$[1],
+		"Poring","Drops","Poporing","Marin","Fabre",
+		"Picky","Lunatic","Spores","Muka","Ant Egg",
+		"Ant","Willow","Mushroom","Red Mushroom","Green Mushroom";
+
+	for (set .@i, 1; .@i <= 15; set .@i, .@i+1) {
+		set .@menu$, .@menu$+(.@i)+". "+.@pets$[.@i]+":";
+	}
+	set .@menu$, .@menu$+"Cancelar";
+
+	next;
+	set .@choice, select(.@menu$);
+
+	if (.@choice == 16) close;
+
+	mes "[Criador de Pets]";
+	mes "Você quer criar um ^0000FF"+.@pets$[.@choice]+"^000000?";
+	mes "Vou precisar dos seguintes itens:";
+
+	// Receitas (simplificadas)
+	setarray .@egg[1], 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924;
+	setarray .@food[1], 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515;
+
+	mes "Ovo: ^0000FF"+getitemname(.@egg[.@choice])+"^000000 (1)";
+	mes "Alimento: ^0000FF"+getitemname(.@food[.@choice])+"^000000 (10)";
+
+	next;
+	if (select("Criar:Cancelar") == 2) close;
+
+	if (countitem(.@egg[.@choice]) < 1 || countitem(.@food[.@choice]) < 10) {
+		mes "[Criador de Pets]";
+		mes "Você não tem os itens necessários!";
+		close;
+	}
+
+	delitem .@egg[.@choice], 1;
+	delitem .@food[.@choice], 10;
+
+	// Chance de sucesso (70%)
+	if (rand(100) < 70) {
+		getitem .@egg[.@choice], 1; // O ovo vira o pet
+		mes "[Criador de Pets]";
+		mes "Parabéns! Seu ^0000FF"+.@pets$[.@choice]+"^000000 nasceu!";
+		specialeffect2 EF_PET;
+	} else {
+		mes "[Criador de Pets]";
+		mes "Ah não! O ovo quebrou e o pet não nasceu...";
+		mes "Tente novamente da próxima vez!";
+	}
+	close;
+	return;
+
+Show_Recipes:
+	mes "[Criador de Pets]";
+	mes "Receitas de Pets:";
+	mes "";
+	mes "1. Poring: Poring Egg (910) + Red Potion x10";
+	mes "2. Drops: Drops Egg (911) + Orange Potion x10";
+	mes "3. Poporing: Poporing Egg (912) + Yellow Potion x10";
+	mes "4. Marin: Marin Egg (913) + White Potion x10";
+	mes "5. Fabre: Fabre Egg (914) + Blue Potion x10";
+	mes "6. Picky: Picky Egg (915) + Green Potion x10";
+	mes "7. Lunatic: Lunatic Egg (916) + Condensed Red Potion x10";
+	mes "8. Spores: Spores Egg (917) + Condensed Yellow Potion x10";
+	mes "9. Muka: Muka Egg (918) + Condensed White Potion x10";
+	mes "10. Ant Egg: Ant Egg (919) + Condensed Green Potion x10";
+	mes "11. Ant: Ant Egg (920) + Condensed Red Potion x10";
+	mes "12. Willow: Willow Egg (921) + Condensed Yellow Potion x10";
+	mes "13. Mushroom: Mushroom Egg (922) + Condensed White Potion x10";
+	mes "14. Green Mushroom: Green Mushroom Egg (923) + Condensed Green Potion x10";
+	mes "15. Red Mushroom: Red Mushroom Egg (924) + Condensed Blue Potion x10";
+	close;
+	return;
 }

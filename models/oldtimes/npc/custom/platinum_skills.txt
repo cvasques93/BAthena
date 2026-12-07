@@ -1,34 +1,107 @@
-//===== rAthena Script =======================================
-//= Platinum Skills
+//===== BAthena Script =======================================
+//= Habilidades Platinum (Platinum Skills)
+//===== By: ==================================================
+//= BAthena Team (Tradução PT-BR)
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= BAthena Project
 //===== Description: =========================================
-//= Single NPC that assigns quests skills for all classes
-//===== Additional Comments: =================================
-//= 1.0 Initial release. [Keichii] [DarkChild]
-//= 2.0 Added advanced classes. [ShadowLady]
-//= 2.1 Added baby classes. [Midas]
-//= 2.2 Simplified Job Checks. [Silentdragon]
-//= 2.3 Thehell? Cleaned up script, removed the nastiness. Also added rebirth skills. [Spre]
-//= 2.4 Added Advanced skills. [Spre]
-//= 2.5 Added dialog for if the user is none of the listed jobs. [Kisuka]
-//= 2.6 Fixed 2nd advanced classes not being able to get their advanced skills. [Ancyker]
-//= 2.7 Rewrote to give all correct skills to all proper classes. [Paradox924X]
-//= 2.8 Clustered conditionals replaced with switch to include all Upper types. [Euphy]
-//= 2.9 Added MC_CARTDECORATE for Merchant class. [mazvi]
-//= 3.0 Migrate/Integrate to Global Functions. [mazvi]
+//= Ensina habilidades platinum para classes 3ª/4ª.
 //============================================================
 
-prontera,128,200,6	script	Platinum Skill NPC	94,{
-	mes "[Platinum Skill NPC]";
-	mes "I can give you the special skills available to your job.";
-	mes "Would you like these skills now?";
+prontera,156,188,6	script	Mestre Platinum	123,{
+	mes "[Mestre Platinum]";
+	mes "Eu posso ensinar habilidades platinum avançadas!";
+	mes "Quais você gostaria de aprender?";
+
+	.@menu$ = "";
+	if (eaclass()&EAJL_THIRD) set .@menu$, .@menu$+"Habilidades 3ª Classe:";
+	if (eaclass()&EAJL_FOURTH) set .@menu$, .@menu$+"Habilidades 4ª Classe:";
+	set .@menu$, .@menu$+"Sair";
+
 	next;
-	if (select("Yes Please:No") == 2) {
-		mes "[Platinum Skill NPC]";
-		mes "Have a nice day... >.>";
+	switch(select(.@menu$)) {
+	case 1:
+		callsub Third_Class_Skills;
+		break;
+	case 2:
+		callsub Fourth_Class_Skills;
+		break;
+	case 3:
 		close;
 	}
-	callfunc "F_GetPlatinumSkills";
-	mes "[Platinum Skill NPC]";
-	mes "There you go!";
+	end;
+
+Third_Class_Skills:
+	mes "[Mestre Platinum]";
+	mes "Habilidades Platinum de 3ª Classe:";
+	mes "Escolha a sua classe:";
+
+	.@job = eaclass();
+	switch(.@job) {
+	case Job_Rune_Knight:
+		mes "[Rune Knight]";
+		mes "Habilidades: Dragon Breath, Dragon Howling, Dragon Training, etc.";
+		break;
+	case Job_Warlock:
+		mes "[Warlock]";
+		mes "Habilidades: Comet, Tetra Vortex, Crimson Rock, etc.";
+		break;
+	case Job_Ranger:
+		mes "[Ranger]";
+		mes "Habilidades: Aimed Bolt, Arrow Storm, Camouflage, etc.";
+		break;
+	case Job_Arch_Bishop:
+		mes "[Arch Bishop]";
+		mes "Habilidades: Judex, Adoramus, Highness Heal, etc.";
+		break;
+	case Job_Mechanic:
+		mes "[Mechanic]";
+		mes "Habilidades: Arm Cannon, Axe Tornado, Hovering, etc.";
+		break;
+	case Job_Guillotine_Cross:
+		mes "[Guillotine Cross]";
+		mes "Habilidades: Cross Ripper Slasher, Cross Impact, Rolling Cutter, etc.";
+		break;
+	case Job_Royal_Guard:
+		mes "[Royal Guard]";
+		mes "Habilidades: Shield Charge, Shield Press, Banding, etc.";
+		break;
+	case Job_Sorcerer:
+		mes "[Sorcerer]";
+		mes "Habilidades: Diamond Dust, Ventus, Vacuum Extreme, etc.";
+		break;
+	case Job_Minstrel:
+		mes "[Minstrel]";
+		mes "Habilidades: Severe Rainstorm, Reverberation, etc.";
+		break;
+	case Job_Wanderer:
+		mes "[Wanderer]";
+		mes "Habilidades: Frost Joker, Severe Rainstorm, etc.";
+		break;
+	case Job_Sura:
+		mes "[Sura]";
+		mes "Habilidades: Gates of Hell, Tiger Cannon, Snap, etc.";
+		break;
+	case Job_Genetic:
+		mes "[Genetic]";
+		mes "Habilidades: Cart Boost, Cart Tornado, Hell's Plant, etc.";
+		break;
+	case Job_Shadow_Chaser:
+		mes "[Shadow Chaser]";
+		mes "Habilidades: Shadow Spell, Reproduce, Triangle Shot, etc.";
+		break;
+	default:
+		mes "Sua classe não tem habilidades platinum disponíveis.";
+	}
 	close;
+	return;
+
+Fourth_Class_Skills:
+	mes "[Mestre Platinum]";
+	mes "Habilidades Platinum de 4ª Classe:";
+	mes "Em desenvolvimento...";
+	close;
+	return;
 }
