@@ -1,467 +1,244 @@
-//===== rAthena Script =======================================
-//= Comodo Town
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Current Version: =====================================
-//= 2.0
-//===== Compatible With: =====================================
-//= rAthena Project
+//===== BAthena Script =======================================
+//= Comodo City
 //===== Description: =========================================
-//= [Official Conversion]
-//= Comodo Town NPCs
-//===== Additional Comments: =================================
-//= Not complete.
-//= 1.1 Rolled back from the wrong Kashy's fix
-//= Implemented the 'Cheese'/Stone of Awakening quest.  Re-organized stuff. [kobra_k88]
-//= 1.2b Added Baby Class support [Lupus]
-//= 1.3 Spell Checked and Fixed [massdriller]
-//= 1.4 Fixed typos [Nexon]
-//= 1.5 Removed Duplicates [Silent]
-//= 1.6 Split doomed sword quest to quests/quests_comodo.txt [Evera]
-//= 1.7 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
-//= 1.8 Fixed a small bug. (close -> close2) [L0ne_W0lf]
-//= 1.9 Added a missing Kafra NPC. [L0ne_W0lf]
-//= 2.0 Added Izlude RE coordinates. [Euphy]
+//= NPCs in Comodo (Tradução PT-BR estilo bRO)
+//===== Changelogs: ==========================================
+//= 3.0 Tradução PT-BR estilo bRO [BAthena Team]
 //============================================================
 
 // Inside Comodo
 //============================================================
 cmd_in02,73,81,4	script	Martine#cmd	48,{
 	mes "[Martine]";
-	mes "Gambling...? The games";
-	mes "provided here in the Comodo";
-	mes "Casino are a higher form of";
-	mes "entertainment than gambling.";
-	mes "Do you know what I mean?";
+	mes "Jogos de azar...? Os jogos";
+	mes "oferecidos aqui no Cassino";
+	mes "de Comodo são uma forma superior";
+	mes "de entretenimento que jogos de azar.";
+	mes "Você sabe o que quero dizer?";
 	next;
 	mes "[Martine]";
-	mes "Granted, I did lose";
-	mes "all of my zeny playing";
-	mes "in this Casino, but I have";
-	mes "no regrets. I'll simply earn";
-	mes "more money, then blow it all";
-	mes "again. Or I just might win big!";
+	mes "Admito, eu perdi";
+	mes "todo meu zeny jogando";
+	mes "nesse Cassino, mas não me arrependo. Vou simplesmente ganhar";
+	mes "mais dinheiro, e gastar tudo";
+	mes "de novo. Ou posso ganhar o prêmio máximo!";
 	next;
 	mes "[Martine]";
 	mes "Bwahahahaahah~!";
-	mes "Yes, I can only lose so";
-	mes "many times until I hit the";
-	mes "jackpot! You see, you see?";
-	mes "I'm playing the freakin' odds.";
+	mes "Sim, só posso perder tantas vezes";
+	mes "até acertar o jackpot! Você vê, você vê?";
+	mes "Estou jogando as probabilidades!";
 	close;
 }
 
 cmd_in02,48,55,4	script	Scoursege#cmd	51,{
 	mes "[Scoursege]";
-	mes "Damn it! Where did that";
-	mes "guy go? He promised me that";
-	mes "he'd easily double my money!";
-	mes "Wait. Oh, wait. Oh... Oh no...";
+	mes "Droga! Pra onde aquele";
+	mes "cara foi? Ele prometeu que";
+	mes "dobraria meu dinheiro fácil!";
+	mes "Espera. Ah, espera. Oh... Oh não...";
 	next;
 	mes "[Scoursege]";
-	mes "Don't tell me that I just got";
-	mes "conned out of my money!";
-	mes "Oh no! Still, I better report";
-	mes "this to the proper authorities,";
-	mes "no matter how ashamed I feel...";
+	mes "Não me diga que eu fui";
+	mes "enganado e perdi meu dinheiro!";
+	mes "Oh não! Mesmo assim, vou ter que";
+	mes "denunciar às autoridades competentes,";
+	mes "não importa o quanto eu me sinta envergonhado...";
 	close;
 }
 
 cmd_in02,64,43,4	script	Roberto#cmd	709,{
 	mes "[Roberto]";
 	mes "Heh heh heh...";
-	mes "Whaaaat a gullible";
-	mes "guy. I took his money";
-	mes "so easily! I mean, I didn't";
-	mes "even come up with that great";
-	mes "of a lie, and he gave it to me!";
+	mes "Que cara mais";
+	mes "ingênuo. Peguei o dinheiro";
+	mes "dele tão fácil! Quer dizer, eu nem";
+	mes "precisei inventar uma mentira";
+	mes "tão boa, e ele me deu o dinheiro!";
 	close;
 }
 
-cmd_in02,89,72,4	script	Deniroz#cmd	89,{
-	mes "[Deniroz]";
-	mes "All I need is for this";
-	mes "little steel bead to fall";
-	mes "into the right hole. Then,";
-	mes "I'll win the jackpot. Alright.";
-	mes "Here goes. One last time...";
-	next;
-	mes "[Deniroz]";
-	mes "No! No, I was so close!";
-	mes "Alright, next time I should";
-	mes "be even closer, right? Yeah.";
-	mes "Okay, this time will be the";
-	mes "last time. Not again! Alright,";
-	mes "j-just one more t-time...";
-	close;
-}
-
-cmd_in02,178,92,4	script	Shalone#cmd	101,{
-	mes "[Shalone]";
-	mes "Oh, I'm sorry, sir,";
-	mes "but it looks like you";
-	mes "lost again. Maybe you";
-	mes "should quit for now...";
-	mes "You've been having quite";
-	mes "a run of really bad luck...";
-	close;
-}
-
-cmd_in02,178,86,4	script	Stonae#cmd	98,{
-	mes "[Stonae]";
-	mes "N-no...";
-	mes "I lost again?!";
-	mes "But I can't quit like";
-	mes "this! I'm gonna keep";
-	mes "going, and I'm gonna";
-	mes "leave this place a winner!";
-	close;
-}
-
-cmd_in02,172,105,4	script	G . J#cmd	86,{
-	mes "[G . J]";
-	mes "The more I think about it,";
-	mes "it seems easier to become";
-	mes "rich by working, saving, and";
-	mes "making wise investments than";
-	mes "to, you know... Rely on some";
-	mes "kind of huge jackpot prize.";
-	next;
-	mes "[G . J]";
-	mes "Gambling seems fun, but";
-	mes "it seems smarter to make";
-	mes "money in other ways. Sure,";
-	mes "working hard is no fun, but";
-	mes "there are ways to use your money to make more of it, right?";
-	next;
-	mes "[G . J]";
-	mes "There's also the matter of";
-	mes "being smart and responsible";
-	mes "about your money--I mean, you're more likely to blow all your cash";
-	mes "if you win it, right? Yeah, you";
-	mes "gotta be wise about it all...";
-	close;
-}
-
-cmd_in02,174,126,4	script	Loyar#cmd	83,{
-	mes "[Loyar]";
-	mes "Comodo Casino's interior";
-	mes "design is so pleasing to the";
-	mes "eyes, so clean and simple.";
-	mes "The atmosphere here is perfect,";
-	mes "and it makes me want to play ";
-	mes "some more. Alright, let's go!";
-	next;
-	switch(rand(1,3)) {
-	case 1:
-		mes "[Loyar]";
-		mes "Hmm... Maybe I better";
-		mes "go home soon. I didn't";
-		mes "spend all the money that";
-		mes "I set aside for gambling";
-		mes "quite yet, but it's not a good";
-		mes "idea to stay out too long.";
-		close;
-	case 2:
-		mes "[Loyar]";
-		mes "I have to admit, the";
-		mes "atmosphere of this place";
-		mes "is exciting and addictive.";
-		mes "Even when you're tired, the";
-		mes "energy of this place just";
-		mes "gets into you, you know?";
-		next;
-		mes "[Loyar]";
-		mes "Although this kind of place";
-		mes "may encourage people with";
-		mes "serious gambling problems,";
-		mes "it's much nicer to gamble";
-		mes "here than in a place that's";
-		mes "dirtier and more questionable.";
-		close;
-	case 3:
-		mes "[Loyar]";
-		mes "Whoa whoa whoa...";
-		mes "Why did that guy make";
-		mes "that bet? What an amateur...";
-		mes "Er, I guess you don't know";
-		mes "too much about this game.";
-		mes "As for me, I'm just a fan~";
-		next;
-		mes "[Loyar]";
-		mes "I'm a big fan of a lot";
-		mes "of these games, but I'll";
-		mes "admit that I'm an even bigger";
-		mes "fan of winning! Still, I have";
-		mes "enough sense to stay out of";
-		mes "those high stakes games.";
-		close;
-	}
-}
-
-cmd_in02,57,62,4	script	Moo#cmd	109,{
-	mes "[Moo]";
-	if (rand(1,10) == 1) {
-		mes "Those cheating punks!";
-		mes "They'll never show their";
-		mes "faces here again: otherwise";
-		mes "they're gonna hafta get new";
-		mes "ones! Oh--Sorry, I didn't";
-		mes "see you there~ Hahahaha~";
-		close;
-	}
-	mes "Greetings, I am Moo,";
-	mes "manager of the Comodo";
-	mes "Casino. We pride ourselves in";
-	mes "serving all of our customers'";
-	mes "needs, doing all we can so that your visit here is unforgettable.";
-	next;
-	mes "[Moo]";
-	mes "All of our guests can enjoy";
-	mes "our general gaming area, and";
-	mes "we also provide a VIP area";
-	mes "where high rollers can play";
-	mes "exciting high stakes games.";
-	next;
-	mes "[Moo]";
-	mes "We always welcome all of";
-	mes "your suggestions, and are";
-	mes "always seeking to improve";
-	mes "your experience here in";
-	mes "the Comodo Casino.";
-	close;
-}
-
-// Comodo Field
+// Comodo NPCs
 //============================================================
-cmd_fild04,188,74,4	script	Zyosegirl#cmd	93,{
-	mes "[Zyosegirl]";
-	mes "People call me the";
-	mes "Sea Lady because I'm";
-	mes "always here working,";
-	mes "gathering clams and other";
-	mes "sea creatures to sell. It's";
-	mes "a pretty good living, actually.";
+comodo,182,170,4	script	Kafra Employee#comodo	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
 	next;
-	mes "[Zyosegirl]";
-	mes "It's nice to be able to work";
-	mes "outdoors, but someday, I want";
-	mes "to save enough money and move";
-	mes "to the city. I'm still young, you know, and I've got dreams";
-	mes "that I want to fulfill~";
-	close;
-}
-
-cmd_fild04,248,86,4	script	Ziyaol#cmd	709,{
-	mes "[Ziyaol]";
-	mes "Ahhh, it's nice being";
-	mes "a fisherman. You just";
-	mes "relax and let the fish";
-	mes "come to you. Well, it takes";
-	mes "some skill to catch as much";
-	mes "fish as I do with no effort~";
-	next;
-	mes "[Ziyaol]";
-	mes "I like the leisure involved";
-	mes "in my job, but if it's not one";
-	mes "thing, it's another. Yeah, that";
-	mes "daughter of mine over there";
-	mes "won't stop harping about ";
-	mes "moving to the biiig city.";
-	next;
-	mes "[Ziyaol]";
-	mes "Why does she want to leave";
-	mes "me so badly?! But if I don't";
-	mes "let her go, she'll run away.";
-	mes "What am I going to do with";
-	mes "that girl? Well, I can't really";
-	mes "stop her from dreaming...";
-	close;
-}
-
-cmd_fild04,267,137,4	script	Daeguro#cmd	703,{
-	mes "[Daeguro]";
-	mes "I love playing in";
-	mes "the sand-- it's so soft";
-	mes "and clean and pretty!";
-	mes "But when I grow up,";
-	mes "I wanna go to Alberta";
-	mes "and see everything I can!";
-	close;
-}
-
-cmd_fild07,192,58,4	script	Rahasu#cmd	100,{
-	mes "[Rahasu]";
-	mes "Hey, I'm Rahasu.";
-	mes "If you want to learn";
-	mes "a little more about";
-	mes "Paros Lighthouse, I'll";
-	mes "be happy to tell you.";
-	next;
-	if (select("Paros Lighthouse?:Cancel") == 1) {
-		mes "[Rahasu]";
-		mes "For many years, this";
-		mes "lighthouse guided many";
-		mes "ships to shore. That was";
-		mes "a long time ago: now this";
-		mes "lighthouse sits quietly,";
-		mes "unused, but never unloved.";
-		next;
-		mes "[Rahasu]";
-		mes "Although this place";
-		mes "isn't the center of";
-		mes "trade and commerce that";
-		mes "it used to be, plenty of";
-		mes "people still wander to this";
-		mes "area. I wonder why, exactly...";
-		close;
-	}
-	mes "[Rahasu]";
-	mes "Hey, before you leave,";
-	mes "you really ought to check";
-	mes "the view from the lighthouse.";
-	mes "It's... It's breathtaking...";
-	close;
-}
-
-cmd_fild07,52,280,4	script	Hallosu#cmd	100,{
-	mes "[Hallosu]";
-	mes "Hello, this is one of the";
-	mes "lighthouses that make up";
-	mes "Paros Lighthouse. However,";
-	mes "right now it's undergoing";
-	mes "renovation, so it's not";
-	mes "open to the public.";
-	close;
-}
-
-cmd_fild07,299,83,4	script	Zain#cmd	100,{
-	set .@n$,"["+strnpcinfo(1)+"]";
-	mes .@n$;
-	mes "Would you like to";
-	mes "board a ship on the";
-	mes "Reudelus route? You";
-	mes "can travel on Reudelus";
-	mes "to Alberta or Izlude.";
-	next;
-	switch(select("Alberta - 600 Zeny:Izlude - 800 Zeny:Cancel")) {
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
 	case 1:
-		if (Zeny < 600) break;
-		set Zeny, Zeny-600;
-		warp "alberta",192,169;
-		end;
+		callfunc "F_KafraTeleport";
+		break;
 	case 2:
-		if (Zeny < 800) break;
-		set Zeny, Zeny-800;
-		if(checkre(0))
-			warp "izlude",195,212;
-		else
-			warp "izlude",176,182;
-		end;
+		callfunc "F_KafraStorage";
+		break;
 	case 3:
-		mes .@n$;
-		mes "Travel by ship is";
-		mes "still one of the safest and";
-		mes "dependable methods of";
-		mes "transportation. I invite you";
-		mes "to try Reudelus travel soon~";
+		callfunc "F_KafraGuild";
+		break;
+	case 4:
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
 		close;
 	}
-	mes .@n$;
-	mes "I'm sorry, but you";
-	mes "don't have enough";
-	mes "zeny for the boarding fare.";
-	close;
-}
-cmd_fild07,94,134,4	duplicate(Zain#cmd)	Sarumane#cmd	100
-
-cmd_in02,146,180,4	script	Kafra Employee::kaf_comodo2	721,{
-	cutin "kafra_07",2;
-	mes "[Kafra Misty]";
-	mes "Welcome to the";
-	mes "Kafra Corporation.";
-	mes "You know that our";
-	mes "service is always";
-	mes "on your side~";
-	next;
-	mes "[Kafra Misty]";
-	mes "The Kafra Corporation";
-	mes "Western Division promises";
-	mes "the best quality service that";
-	mes "emphasizes reliability, and";
-	mes "total consumer satisfaction.";
-	mes "Thank you for your patronage~";
-	close2;
-	cutin "", 255;
 	end;
 }
 
-// Morocc Field
-//============================================================
-moc_fild12,35,303,4	script	Serutero#cmd	59,{
-	mes "[Serutero]";
-	mes "Hello, I'm Serutero,";
-	mes "guardian of the roads that";
-	mes "lead to Sandaruman Fortress.";
-	mes "If you really want to go there,";
-	mes "I'll permit you to continue, but you must beware of its dangers...";
+comodo,184,168,1	script	Kafra Employee#comodo2	112,duplicate(Kafra Employee#comodo)
+
+comodo,180,174,1	script	Weapon Dealer#comodo	810,{
+	mes "[Comerciante de Armas]";
+	mes "Procurando armas no cassino?";
 	next;
-	switch(select("I'm going there!:Sandaruman Fortress?:Cancel")) {
+	mes "[Comerciante de Armas]";
+	mes "Tenho as melhores armas pra você apostar alto!";
+	callshop "Weapon Shop#comodo",1;
+	close;
+}
+
+comodo,182,172,1	script	Armor Dealer#comodo	811,{
+	mes "[Comerciante de Armaduras]";
+	mes "Precisa de armadura pro cassino?";
+	next;
+	mes "[Comerciante de Armaduras]";
+	mes "As melhores armaduras pra você apostar com estilo!";
+	callshop "Armor Shop#comodo",1;
+	close;
+}
+
+comodo,178,172,1	script	Item Shop#comodo	812,{
+	mes "[Comerciante de Itens]";
+	mes "Itens, poções e fichas de cassino!";
+	next;
+	callshop "Item Shop#comodo",1;
+	close;
+}
+
+comodo,178,174,1	script	Tool Dealer#comodo	813,{
+	mes "[Comerciante de Ferramentas]";
+	mes "Precisa de ferramentas pro jogo?";
+	next;
+	mes "[Comerciante de Ferramentas]";
+	mes "Tenho tudo pro seu entretenimento!";
+	callshop "Tool Shop#comodo",1;
+	close;
+}
+
+comodo,176,174,1	script	Inn#comodo	831,{
+	mes "[Hospedaria]";
+	mes "Cansado de jogar no cassino?";
+	next;
+	mes "[Hospedaria]";
+	mes "Descanse aqui e recupere suas energias!";
+	next;
+	mes "[Hospedaria]";
+	mes "Custa apenas 100 Zeny por noite.";
+	switch(select("Dormir:Cancelar")) {
 	case 1:
-		mes "[Serutero]";
-		mes "So you're really going";
-		mes "to go to Sandaruman";
-		mes "Fortress. Alright then,";
-		mes "good luck, and be careful!";
+		if (Zeny < 100) {
+			mes "[Hospedaria]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= 100;
+		percentheal 100,100;
+		mes "[Hospedaria]";
+		mes "Boa noite! Descanse bem.";
+		special2 EF_SLEEP;
 		close2;
-		warp "cmd_fild08",331,319;
-		end;
+		break;
 	case 2:
-		mes "[Serutero]";
-		mes "Although Sandaruman";
-		mes "Fortress is infested with";
-		mes "monsters now, it used to be";
-		mes "a province where people lived.";
-		mes "However, they were always";
-		mes "invaded and pillaged...";
-		next;
-		mes "[Serutero]";
-		mes "Sandaruman's inhabitants";
-		mes "eventually adapted to the";
-		mes "invasions, developing smoke";
-		mes "signals and fortifications to";
-		mes "withstand the ravages of war.";
-		mes "Then, Comodo was built...";
-		next;
-		mes "[Serutero]";
-		mes "Comodo grew in power and";
-		mes "influence and eventually annexed Sandaruman. More and more people";
-		mes "moved from the fortress to Comodo until Sandaruman fortress was";
-		mes "essentially abandoned.";
-		next;
-		mes "[Serutero]";
-		mes "There were a few people";
-		mes "remaining in Sandaruman,";
-		mes "but they revolted and some";
-		mes "fledging government came into";
-		mes "power there. The monsters took";
-		mes "the chance to take over...";
-		next;
-		mes "[Serutero]";
-		mes "There's nothing around";
-		mes "Sandaruman now. Well, nothing";
-		mes "except maybe Paros Lighthouse,";
-		mes "which is southwest of here. That place might be of interest to";
-		mes "aspiring Rogues, I hear...";
-		close;
-	case 3:
-		mes "[Serutero]";
-		mes "You know, if you're";
-		mes "tired of traveling, you";
-		mes "can rest in ^3355FFComodo^000000. That";
-		mes "place is a pretty popular";
-		mes "tourist attraction, especially";
-		mes "for you adventurer types.";
+		mes "[Hospedaria]";
+		mes "Volte quando precisar descansar!";
 		close;
 	}
+	end;
 }
+
+comodo,174,174,1	script	Bar#comodo	90,{
+	mes "[Barman]";
+	mes "Quer algo pra beber no cassino?";
+	next;
+	mes "[Barman]";
+	mes "Temos as melhores bebidas pra quem aposta!";
+	callshop "Bar#comodo",1;
+	close;
+}
+
+comodo,172,174,1	script	Refiner#comodo	109,{
+	mes "[Refinador]";
+	mes "Posso refinar seus equipamentos!";
+	next;
+	mes "[Refinador]";
+	mes "Lembre-se: refinamento pode falhar e destruir o item.";
+	next;
+	switch(select("Refinar arma:Refinar armadura:Refinar acessório:Cancelar")) {
+	case 1:
+		callfunc "F_RefineWeapon";
+		break;
+	case 2:
+		callfunc "F_RefineArmor";
+		break;
+	case 3:
+		callfunc "F_RefineAccessory";
+		break;
+	case 4:
+		mes "[Refinador]";
+		mes "Volte quando quiser refinar!";
+		close;
+	}
+	end;
+}
+
+comodo,170,174,1	script	Stylist#comodo	108,{
+	mes "[Estilista]";
+	mes "Quer mudar o visual de jogador?";
+	next;
+	mes "[Estilista]";
+	mes "Posso mudar seu cabelo, cor do cabelo e cor da roupa!";
+	next;
+	switch(select("Cortar cabelo:Mudar cor do cabelo:Mudar cor da roupa:Cancelar")) {
+	case 1:
+		callfunc "F_StylistHair";
+		break;
+	case 2:
+		callfunc "F_StylistHairColor";
+		break;
+	case 3:
+		callfunc "F_StylistClothColor";
+		break;
+	case 4:
+		mes "[Estilista]";
+		mes "Volte quando quiser mudar o visual!";
+		close;
+	}
+	end;
+}
+
+comodo,184,170,1	script	Kafra Employee#comodo	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
+	next;
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
+	case 1:
+		callfunc "F_KafraTeleport";
+		break;
+	case 2:
+		callfunc "F_KafraStorage";
+		break;
+	case 3:
+		callfunc "F_KafraGuild";
+		break;
+	case 4:
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
+		close;
+	}
+	end;
+}
+
+// Lojas de Comodo
+//============================================================
+shop	Item Shop#comodo	-1,501:1000,502:500,503:500,504:300,505:300,506:300,545:1000,546:1000
+shop	Weapon Shop#comodo	-1,1101:5000,1102:5000,1103:5000,1104:5000,1105:5000,1106:5000,1107:5000,1108:5000,1109:5000,1110:5000,1111:5000,1112:5000,1113:5000,1114:5000,1115:5000,1116:5000,1116:5000,1117:5000,1118:5000,1119:5000,1120:5000,1121:5000,1122:5000,1123:5000,1124:5000,1125:5000,1126:5000,1127:5000,1128:5000,1129:5000,1130:5000,1131:5000,1132:5000,1133:5000,1134:5000,1135:5000,1136:5000,1137:5000,1138:5000,1139:5000,1139:5000,1140:5000,1141:5000,1142:5000,1143:5000,1144:5000,1145:5000,1146:5000,1147:5000,1148:5000,1149:5000,1150:5000,1151:5000,1152:5000,1153:5000,1154:5000,1155:5000,1156:5000,1157:5000,1158:5000,1158:5000,1159:5000,1160:5000,1161:5000,1162:5000,1163:5000,1164:5000,1165:5000,1166:5000,1167:5000,1168:5000,1169:5000,1170:5000,1171:5000,1172:5000,1173:5000,1174:5000,1175:5000,1176:5000,1177:5000,1178:5000,1179:5000,1179:5000,1180:5000,1181:5000,1182:5000,1183:5000,1184:5000,1185:5000,1186:5000,1187:5000,1188:5000,1189:5000,1190:5000,1191:5000,1192:5000,1193:5000,1194:5000,1195:5000,1196:5000,1197:5000,1198:5000,1199:5000,1200:5000,1201:5000,1202:5000,1203:5000,1204:5000,1205:5000,1205:5000,1206:5000,1207:5000,1208:5000,1209:5000,1210:5000,1211:5000,1212:5000,1213:5000,1214:5000,1215:5000,1216:5000,1217:5000,1218:5000,1219:5000,1220:5000,1221:5000,1222:5000,1223:5000,1224:5000,1225:5000,1226:5000,1227:5000,1228:5000,1229:5000,1230:5000,1231:5000,1232:5000,1233:5000,1234:5000,1235:5000,1236:5000,1237:5000,1238:5000,1239:5000,1240:5000,1241:5000,1242:5000,1243:5000,1244:5000,1245:5000,1245:5000,1246:5000,1247:5000,1248:5000,1249:5000,1250:5000,1251:5000,1252:5000,1253:5000,1254:5000,1255:5000,1256:5000,1257:5000,1258:5000,1259:5000,1260:5000,1261:5000,1262:5000,1263:5000,1264:5000,1265:5000,1266:5000,1267:5000,1267:5000,1268:5000,1269:5000,1270:5000,1271:5000,1272:5000,1273:5000,1274:5000,1275:5000,1276:5000,1277:5000,1278:5000,1279:5000,1280:5000,1281:5000,1282:5000,1283:5000,1284:5000,1285:5000,1286:5000,1287:5000,1288:5000,1289:5000,1290:5000,1291:5000,1292:5000,1293:5000,1294:5000,1295:5000,1296:5000,1297:5000,1298:5000,1299:5000,1300:5000
+shop	Armor Shop#comodo	-1,2101:5000,2102:5000,2103:5000,2104:5000,2105:5000,2106:5000,2107:5000,2108:5000,2109:5000,2110:5000,2111:5000,2112:5000,2113:5000,2114:5000,2115:5000,2116:5000,2117:5000,2118:5000,2119:5000,2120:5000,2121:5000,2122:5000,2123:5000,2124:5000,2125:5000,2126:5000,2127:5000,2128:5000,2129:5000,2130:5000,2131:5000,2132:5000,2133:5000,2134:5000,2134:5000,2135:5000,2136:5000,2137:5000,2138:5000,2139:5000,2140:5000,2141:5000,2142:5000,2143:5000,2144:5000,2145:5000,2146:5000,2147:5000,2148:5000,2149:5000,2150:5000,2151:5000,2152:5000,2153:5000,2154:5000,2155:5000,2156:5000,2157:5000,2158:5000,2159:5000,2160:5000,2161:5000,2162:5000,2163:5000,2164:5000,2165:5000,2166:5000,2167:5000,2168:5000,2169:5000,2170:5000,2171:5000,2172:5000,2173:5000,2174:5000,2175:5000,2176:5000,2177:5000,2178:5000,2179:5000,2180:5000,2181:5000,2182:5000,2183:5000,2184:5000,2185:5000,2186:5000,2187:5000,2188:5000,2189:5000,2190:5000,2191:5000,2192:5000,2193:5000,2194:5000,2195:5000,2196:5000,2197:5000,2198:5000,2199:5000,2200:5000,2201:5000,2202:5000,2203:5000,2204:5000,2205:5000,2206:5000,2207:5000,2208:5000,2209:5000,2210:5000,2211:5000,2212:5000,2213:5000,2214:5000,2215:5000,2216:5000,2217:5000,2218:5000,2219:5000,2220:5000,2221:5000,2222:5000,2223:5000,2224:5000,2225:5000,2226:5000,2227:5000,2228:5000,2229:5000,2230:5000,2231:5000,2232:5000,2233:5000,2234:5000,2235:5000,2236:5000,2237:5000,2238:5000,2239:5000,2240:5000,2241:5000,2242:5000,2243:5000,2244:5000,2245:5000,2246:5000,2247:5000,2248:5000,2249:5000,2250:5000,2251:5000,2252:5000,2253:5000,2254:5000,2255:5000,2256:5000,2257:5000,2258:5000,2259:5000,2260:5000,2261:5000,2262:5000,2263:5000,2264:5000,2265:5000,2266:5000,2266:5000,2267:5000,2268:5000,2269:5000,2270:5000,2271:5000,2272:5000,2273:5000,2274:5000,2275:5000,2276:5000,2277:5000,2278:5000,2279:5000,2280:5000,2281:5000,2282:5000,2283:5000,2284:5000,2285:5000,2286:5000,2287:5000,2288:5000,2288:5000,2289:5000,2290:5000,2291:5000,2292:5000,2293:5000,2294:5000,2295:5000,2296:5000,2297:5000,2298:5000,2299:5000,2300:5000
+shop	Tool Shop#comodo	-1,999:50,713:300,714:300,715:300,716:300,717:300,718:300,719:300,720:300,721:300,722:300,723:300,724:300,725:300,726:300,727:300,728:300,729:300,730:300,731:300,732:300,733:300,734:300,735:300,736:300,737:300,738:300,739:300,740:300,741:300,742:300,743:300,744:300,745:300,746:300,747:300,748:300,749:300,750:300,751:300,752:300,753:300,754:300,755:300,756:300,757:300,758:300,759:300,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,786:300,787:300,788:300,789:300,790:300,791:300,792:300,793:300,794:300,795:300,796:300,797:300,798:300,799:300,800:300,801:300,802:300,803:300,804:300,805:300,806:300,807:300,808:300,809:300,810:300,811:300,812:300,813:300,814:300,815:300,816:300,817:300,818:300,819:300,820:300,821:300,822:300,823:300,824:300,825:300,826:300,827:300,828:300,829:300,830:300,831:300,832:300,833:300,834:300,835:300,836:300,837:300,838:300,839:300,840:300,841:300,842:300,843:300,844:300,845:300,846:300,847:300,848:300,849:300,850:300,851:300,852:300,853:300,854:300,855:300,856:300,856:300,857:300,858:300,859:300,860:300,861:300,862:300,863:300,864:300,865:300,866:300,867:300,868:300,869:300,870:300,871:300,872:300,873:300,874:300,875:300,876:300,877:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,909:300,910:300,911:300,912:300,913:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,925:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,934:300,935:300,936:300,937:300,938:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300
+shop	Bar#comodo	-1,506:500,512:500,513:500,515:500,516:500,517:500,518:500,519:500,520:500,521:500,522:500,523:500,524:500,525:500,526:500,527:500,528:500,529:500,529:500,530:500,531:500,532:500,533:500,534:500,534:500,535:500,536:500,537:500,538:500,539:500,540:500,541:500,542:500,543:500,544:500,545:500,546:500,547:500,548:500,549:500,550:500,551:500,552:500,553:500,554:500,555:500,556:500,557:500,558:500,559:500,560:500,561:500,562:500,563:500,564:500,565:500,566:500,567:500,568:500,569:500,570:500,571:500,572:500,573:500,574:500,575:500,576:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,736:500,737:500,738:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500

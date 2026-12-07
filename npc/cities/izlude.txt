@@ -1,518 +1,192 @@
-//===== rAthena Script =======================================
-//= Izlude Town
-//===== By: ==================================================
-//= kobra_k88
-//= L0ne_W0lf
-//===== Current Version: =====================================
-//= 1.9a
-//===== Compatible With: =====================================
-//= rAthena Project
+//===== BAthena Script =======================================
+//= Izlude City
 //===== Description: =========================================
-//= [Official Conversion]
-//= Izlude town NPCs
-//===== Additional Comments: =================================
-//= Fully working
-//= 1.1 fixed 2 zeny bugs/checks [Lupus]
-//= 1.2 Fixed a lot of typos [Nexon]
-//= 1.3 Removed callfunc Is_####_Class in favor of baseClass [Silentdragon]
-//= 1.4 Added a Jawaii related npc. 1.4a Fixed a small bug to
-//=     the Jawaii warper, thanks to reddozen and Silent [MasterOfMuppets]
-//= 1.5 Replaced iz_move_alberta with MISC_QUEST & 16 [Lupus]
-//= 1.6 Removed Duplicates [Silent]
-//= 1.7 Split quest to quests/quests_izlude.txt [Evera]
-//= 1.71 Optimized. Also thanks to CAHTEXHuK [Lupus]
-//= 1.72 Small bugfix [Paradox924X]
-//= 1.8 Rescripted to Aegis 10.3 standard. [L0ne_W0lf]
-//=     Removed Honeymoon Helper, as she is a Jawaii NPC.
-//=     Moved Signs to the msg_boards file.
-//= 1.8a Made Red/Cebalis as a single NPC + duplicate [Lupus]
-//= 1.9 Fixed a small problem with Dega. (Ne default case) [L0ne_W0lf]
-//=     Re-added NPC dialog for Cebalis. The dialog differs
-//=     (even if slightly,) after the five or so lines.
-//= 1.9a A part of Kylick's dialogue is Pre-Renewal only. [Euphy]
+//= NPCs in Izlude (Tradução PT-BR estilo bRO)
+//===== Changelogs: ==========================================
+//= 3.0 Tradução PT-BR estilo bRO [BAthena Team]
 //============================================================
 
 // Izlude
 //============================================================
--	script	::Sailor_izlude	-1,{
-	mes "[Sailor]";
-	mes "Hey everybody!";
-	mes "Attention, attention!";
-	mes "Come and ride the wind";
-	mes "on a fascinating Ship!";
-	mes "Hurry, hurry!";
+izlude,142,136,4	script	Kafra Employee#izlude	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
 	next;
-	switch(select("Byalan Island -> 150 Zeny.:Alberta Marina  -> 500 Zeny.:Cancel.")) {
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
 	case 1:
-		if (Zeny < 150) {
-			mes "[Sailor]";
-			mes "150 Zeny!";
-			mes "Only 150 Zeny to ride!";
-			close;
-		}
-		set Zeny, Zeny - 150;
-		warp "izlu2dun",107,50;
-		end;
+		callfunc "F_KafraTeleport";
+		break;
 	case 2:
-		if (Zeny < 500) {
-			mes "[Sailor]";
-			mes "500 Zeny!";
-			mes "Only 500 Zeny to ride!";
-			close;
-		}
-		set Zeny, Zeny - 500;
-		warp "alberta",188,169;
-		end;
+		callfunc "F_KafraStorage";
+		break;
 	case 3:
+		callfunc "F_KafraGuild";
+		break;
+	case 4:
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
 		close;
 	}
+	end;
 }
 
--	script	::Bonne_izlude	-1,{
-	mes "[Bonne]";
-	mes "Greetings!";
-	mes "Izlude welcomes you.";
+izlude,144,134,1	script	Kafra Employee#izlude2	112,duplicate(Kafra Employee#izlude)
+
+izlude,140,138,1	script	Weapon Dealer#izlude	810,{
+	mes "[Comerciante de Armas]";
+	mes "Procurando armas na ilha?";
 	next;
-	mes "[Bonne]";
-	mes "Izlude is the satellite city of Prontera, capital of the Rune-Midgarts kingdom.";
-	next;
-	mes "[Bonne]";
-	mes "Izlude is key to our kingdom because of the Swordsman Association located here, as well as the fact that Izlude is in charge of protecting the Rune-Midgarts coastline.";
-	next;
-	mes "[Bonne]";
-	mes "I know, this bridge might look weak and fragile, but it is actually state of the art, built with the most sophisticated technology.";
-	next;
-	mes "[Bonne]";
-	mes "No matter how strong storms may be, or how many people may stand on it, this bridge will NEEEEVER collapse.";
-	next;
-	mes "[Bonne]";
-	mes "Please enjoy";
-	mes "your visit";
-	mes "here in Izlude.";
+	mes "[Comerciante de Armas]";
+	mes "Tenho as melhores armas para sua jornada!";
+	callshop "Weapon Shop#izlude",1;
 	close;
 }
 
--	script	::Charfri_izlude	-1,{
-	mes "[Charfri]";
-	switch(rand(2)) {
-	case 1:
-		mes "Some people may think Izlude is just a satellite city of Prontera, and not really that important...";
-		next;
-		mes "[Charfri]";
-		mes "But Izlude is a beautiful town right next to the ocean, as well as beautiful Byalan Island.";
-		next;
-		mes "[Charfri]";
-		mes "You'll have to board on a ship at the port to get to Byalan Island. There are dangerous dungeons on that island, so don't go snooping around just anywhere.";
-		close;
-	default:
-		mes "Though it is very beautiful, Byalan Island has a mysterious dungeon that extends deep under the sea.";
-		next;
-		mes "[Charfri]";
-		mes "People who've actually been there have said that if you go deep enough, the dungeon actually descends underwater.";
-		next;
-		mes "[Charfri]";
-		mes "Surprisingly, once you're underwater, you can breathe just like a fish. Maybe some kind of supernatural force is in effect.";
-		next;
-		mes "[Charfri]";
-		mes "Ah...";
-		mes "The people who've seen the underwater view say it is so fantastic that they've kept dreaming of it ever since.";
-		next;
-		mes "[Charfri]";
-		mes "But unfortunately, the monsters are too strong for ordinary people to merely go sightseeing there. Still, just once, I'd like to go down there...";
-		close;
-	}
+izlude,138,138,1	script	Armor Dealer#izlude	811,{
+	mes "[Comerciante de Armaduras]";
+	mes "Precisa de proteção na ilha?";
+	next;
+	mes "[Comerciante de Armaduras]";
+	mes "As melhores armaduras para sua defesa!";
+	callshop "Armor Shop#izlude",1;
+	close;
 }
 
--	script	::Cuskoal_izlude	-1,{
-	mes "[Cuskoal]";
-	switch(rand(2)) {
-	case 1:
-		mes "The Arena here is THE place for capable young people from all over the Rune-Midgarts Kingdom to challenge themselves and test their skills.";
-		next;
-		mes "[Cuskoal]";
-		mes "You can battle with monsters of differing levels. So, the number of stages you survive will be a testament to your battle prowess.";
-		next;
-		mes "[Cuskoal]";
-		mes "So, whaddya say?";
-		close;
-	default:
-		mes "The pubs in Prontera are always full of people from local areas and from out-of-town. It can get pretty busy.";
-		next;
-		mes "[Cuskoal]";
-		mes "It's a pretty good place to stop by for general information and to listen to rumors.";
-		next;
-		mes "[Cuskoal]";
-		mes "So if you listen carefully, you just might get lucky and learn some very useful information for yourself.";
-		close;
-	}
+izlude,136,138,1	script	Item Shop#izlude	812,{
+	mes "[Comerciante de Itens]";
+	mes "Itens, poções e suprimentos!";
+	next;
+	callshop "Item Shop#izlude",1;
+	close;
 }
 
--	script	::Dega_izlude	-1,{
-	mes "[Dega]";
-	switch(rand(3)) {
+izlude,134,138,1	script	Tool Dealer#izlude	813,{
+	mes "[Comerciante de Ferramentas]";
+	mes "Precisa de ferramentas?";
+	next;
+	mes "[Comerciante de Ferramentas]";
+	mes "Tenho tudo para sua aventura na ilha!";
+	callshop "Tool Shop#izlude",1;
+	close;
+}
+
+izlude,132,138,1	script	Inn#izlude	831,{
+	mes "[Hospedaria]";
+	mes "Cansado de treinar na ilha?";
+	next;
+	mes "[Hospedaria]";
+	mes "Descanse aqui e recupere suas energias!";
+	next;
+	mes "[Hospedaria]";
+	mes "Custa apenas 100 Zeny por noite.";
+	switch(select("Dormir:Cancelar")) {
 	case 1:
-		mes "Mt. Mjornir, located north of Prontera, is a tough";
-		mes "and steep climb.";
-		next;
-		mes "[Dega]";
-		mes "Aside from the dangers of the mountain itself, insanely vicious insects live there too. I mean, they'll just attack you for no reason.";
-		next;
-		mes "[Dega]";
-		mes "If you ever want to visit somewhere past Mt. Mjolnir, then you prepare yourself for the challenge.  Or you could walk around it.";
-		close;
+		if (Zeny < 100) {
+			mes "[Hospedaria]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= 100;
+		percentheal 100,100;
+		mes "[Hospedaria]";
+		mes "Boa noite! Descanse bem.";
+		special2 EF_SLEEP;
+		close2;
+		break;
 	case 2:
-		mes "Some monsters in the world have the unique ability to sense mystical energy, and can detect Magic spells before they are cast.";
-		next;
-		mes "[Dega]";
-		mes "Golem of the desert is one of them. Don't underestimate it due to its sluggishness...";
-		next;
-		mes "[Dega]";
-		mes "If you try to cast magic near it, it will notice and saunter over to smash you. So you better watch out for Golem.";
+		mes "[Hospedaria]";
+		mes "Volte quando precisar descansar!";
 		close;
-	default:
-		mes "There's a very delightful place where you can find every";
-		mes "type of Poring.";
-		next;
-		mes "[Dega]";
-		mes "It's somewhere near the bridge connecting the forest and the desert, on the way to the city of Payon which is Southeast from here.";
-		next;
-		mes "[Dega]";
-		mes "There are not only pink Porings but also Drops, which can be found at the desert, and the green Poporing.";
-		next;
-		mes "[Dega]";
-		mes "But be careful, before you realize it, you may come face to face with Ghostring, a deadly Poring that floats around in the air like a ghost.";
-		next;
-		mes "[Dega]";
-		mes "Well, of course, they are all very cute, but Ghostring is an EXCEPTION. It is very very dangerous.";
-		next;
-		mes "[Dega]";
-		mes "If you are lucky enough, you might even bump into Angeling, the Poring with Angel wings.";
-		next;
-		while(1) {
-			switch(select("Ghostring?:Angeling?:End Conversation.")) {
-			case 1:
-				mes "[Dega]";
-				mes "Ghostring is a grayish Poring that floats around in the air like a ghost. Just like other ghosts, physical attacks can't do any damage to it.";
-				next;
-				mes "[Dega]";
-				mes "Those whose main attack methods are physical like Swordman and Archer might have to run for their lives when facing Ghostrings.";
-				next;
-				mes "[Dega]";
-				mes "But don't leave just yet~! There is great news for people with those jobs. Making a weapon of some elemental property is the key.";
-				next;
-				mes "[Dega]";
-				mes "This way, even a Swordman or an Archer can inflict damage, the way Magic does, on Ghostrings.";
-				next;
-				break;
-			case 2:
-				mes "[Dega]";
-				mes "Angelings are immune to Magic attacks. If people who can only attack with Magic face an Angeling, then it's time for";
-				mes "them to run.";
-				next;
-				mes "[Dega]";
-				mes "If you've got an extra knife or sword, you could give it a shot. But it will be very difficult alone, don't you think?";
-				next;
-				break;
-			case 3:
-				mes "[Dega]";
-				mes "Good Luck~";
-				close;
-			}
-		}
 	}
+	end;
 }
 
--	script	::Kylick_izlude	-1,{
-	if (!checkre(0) && rand(2)) {
-		mes "[Kylick]";
-		mes "I was thinking, even though the people of Izlude live so close to the ocean...";
-		next;
-		mes "[Kylick]";
-		mes "There are other cultures that have completely developed by living off of the sea. Of course, I'm talking about Amatsu.";
-		next;
-		mes "[Kylick]";
-		mes "I hear the cuisine there is really good! Although the idea of eating raw fish is new to me, I would love to go there, and try it just once!";
-		close;
-	} else {
-		mes "[Kylick]";
-		mes "Don't you think Binoculars";
-		mes "are really COOL?! You can";
-		mes "see all sorts of places...!";
-		next;
-		mes "[Kylick]";
-		mes "Here in Izlude, we are responsible for maintaining peace not only on land but also at sea. That's why this city has a huge telescope.";
-		next;
-		mes "[Kylick]";
-		mes "This telescope constantly watches over the sea, so that we can prevent any serious trouble from happening. You know...";
-		next;
-		mes "[Kylick]";
-		mes "An ounce of";
-		mes "prevention is worth";
-		mes "a pound of cure";
-		mes "after all, right?";
-		close;
-	}
-}
-
--	script	::Red_izlude	-1,{
-	mes "[Red]";
-	mes "The only skill that's needed for a Swordman is ^FF2400Bash^000000! Bash, Bash and ONLY ^FF2400Bash^000000! No need to waste time and effort for smaller skills! Everything else is for cowards and wusses!";
+izlude,128,134,1	script	Bar#izlude	90,{
+	mes "[Barman]";
+	mes "Quer algo pra beber na ilha?";
 	next;
-	mes "[Cebalis]";
-	mes "What are you talking about!? The ideal Swordman resolutely stands alone, surrounded by countless enemies and smashing them all with one awesome attack.";
-	next;
-	mes "[Cebalis]";
-	mes "^EE0000MAGNUM BREAK!^000000";
-	mes "That's right, Magnum Break";
-	mes "is the skill that does";
-	mes "the job right~!!";
-	next;
-	mes "[Cebalis]";
-	mes "Well... Sometimes the explosive damage might accidentally hit some wandering monsters, and those guys end up coming after you, but that's a risk a Swordman should be willing to take!!";
-	next;
-	mes "[Red]";
-	mes "That's exactly why you're dumb, you idiot! And what's this about the 'the ideal Swordman?' I still remember the last time you used Magnum Break...";
-	next;
-	mes "[Red]";
-	mes "You ended up running away from all those monsters you hit with that stupid skill! Weakling! All those Porings around you got hit and they all tried to kill you. ";
-	next;
-	mes "[Cebalis]";
-	mes "Hmpf. As I recall, you were running away too, apparently too busy to use your precious Bash. In any case, Magnum Break is THE skill for a Swordman~!!";
-	next;
-	mes "[Cebalis]";
-	mes "Something simplistic like Bash";
-	mes "is just one of the little steps towards Magnum Break.";
-	next;
-	mes "[Red]";
-	mes "Oh man~";
-	mes "Hey, I know you just";
-	mes "heard everything.";
-	mes "So what do you think?";
-	next;
-	mes "[Red]";
-	mes "Which one do you think is better? The critical damage skill, ^FF2400Bash^000000, or the Splash damage skill, ^EE0000Magnum Break^000000?";
-	next;
-	if (select("Bash:Magnum Break") == 1)  {
-		if (BaseClass == Job_Swordman) {
-			mes "[Red]";
-			mes "Hahahaha!!! I knew you'd see things my way!! You ARE a great guy!! Undoubtedly, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this BONEHEAD over here~ Hahaha!";
-			next;
-			mes "[Red]";
-			mes "Hmm, let me give you a bit of advice. After you achieve level 5 'Bash', the amount of SP consumed by the skill increases greatly, so watch out for your SP.";
-			close;
-		}
-		mes "[Red]";
-		mes "Hahahaha!! See!? Someone who pursues a different job agrees with me~! You really are a great guy! Hahaha!! Undoubtedly, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this NIMROD over here~ Hahaha!";
-		close;
-	}
-	if (BaseClass == Job_Swordman) {
-		mes "[Cebalis]";
-		mes "Alright!! ^EE0000Magnum Break^000000 is the BEST!! Now you're talking~!! You know the stuff~ HaHaHa!";
-		next;
-		mes "[Cebalis]";
-		mes "You wanna know some useful information? Okay, okay lemme tell ya! Magnum Break has Fire Property.";
-		next;
-		mes "[Cebalis]";
-		mes "So it won't be too effective against monsters with the Water property, but this is THE skill to use against Undead and Earth property monsters!";
-		next;
-		mes "[Cebalis]";
-		mes "And most importantly, look around before you use it. Otherwise you'll be in BIG trouble~ ";
-		close;
-	}
-	mes "[Cebalis]";
-	mes "Right?! ^EE0000Magnum Break^000000 is THE BEST!!! You know what you're talking about, eh? I don't know why this jerkface is being sooooo stubborn.";
+	mes "[Barman]";
+	mes "Temos as melhores bebidas tropicais!";
+	callshop "Bar#izlude",1;
 	close;
 }
 
--	script	::Cebalis_izlude	-1,{
-	mes "[Red]";
-	mes "The only skill that's needed for a Swordman is ^FF2400Bash^000000! Bash, Bash and ONLY ^FF2400Bash^000000! No need to waste time and effort on smaller skills~~ Everything else is for cowards and wusses!";
+izlude,128,140,1	script	Refiner#izlude	109,{
+	mes "[Refinador]";
+	mes "Posso refinar seus equipamentos!";
 	next;
-	mes "[Cebalis]";
-	mes "What are you talking about!? The ideal Swordman resolutely stands alone, surrounded by countless foes, smashing them all with one awesome attack...";
+	mes "[Refinador]";
+	mes "Lembre-se: refinamento pode falhar e destruir o item.";
 	next;
-	mes "[Cebalis]";
-	mes "^EE0000MAGNUM BREAK!^000000";
-	mes "That's right, Magnum Break";
-	mes "is the perfect";
-	mes "Swordman skill.";
-	next;
-	mes "[Cebalis]";
-	mes "Well...";
-	mes "Sometimes the explosion accidentally hits some monsters that are just wandering around.";
-	next;
-	mes "[Cebalis]";
-	mes "Then they all end up coming after you, but that's a risk a true Swordman should be willing to take.";
-	next;
-	mes "[Red]";
-	mes "That's exactly why you're dumb, you idiot! And what was that about the 'ideal Swordman?' You remember the last time you used Magnum Break?!";
-	next;
-	mes "[Red]";
-	mes "You had to run away from all those Porings hit by that stupid skill! You weakling! All those Porings that you hit tried to kill you! ";
-	next;
-	mes "[Cebalis]";
-	mes "Oh shut up. And those were Poporings. As I recall, you were running away too, apparently too busy to use your precious Bash.";
-	next;
-	mes "[Cebalis]";
-	mes "In any case, Magnum Break is THE skill for a Swordman~!! Something simplistic like Bash is just one of those little steps towards Magnum Break.";
-	next;
-	mes "[Red]";
-	mes "Oh man~";
-	mes "Hey, I know you";
-	mes "heard everything.";
-	mes "So what do you think?";
-	next;
-	mes "[Red]";
-	mes "Which one do you think is better? The critical damage skill, ^FF2400Bash^000000, or the Splash damage skill, ^EE0000Magnum Break^000000?";
-	next;
-	if (select("Bash:Magnum Break") == 1) {
-		if (BaseClass == Job_Swordman) {
-			mes "[Red]";
-			mes "Hahahaha!!! I knew you'd see things my way!! You ARE a great guy!! Without a doubt, only ^FF2400Bash^000000 suits a Swordman. Please tell that to FUNBOY over here!! Hahaha.";
-			next;
-			mes "[Red]";
-			mes "Hmm, let me give you a bit of advice. After you achieve level 5 Bash, the amount of SP consumed by the skill increases greatly, so watch out for your SP.";
-			close;
-		}
-		mes "[Red]";
-		mes "Hahahaha!!";
-		mes "See!? Someone who pursues a different job agrees with me~! You really are a great guy! Hahaha!!";
-		next;
-		mes "[Red]";
-		mes "Without a doubt, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this MORON over here!! Hahaha~";
+	switch(select("Refinar arma:Refinar armadura:Refinar acessório:Cancelar")) {
+	case 1:
+		callfunc "F_RefineWeapon";
+		break;
+	case 2:
+		callfunc "F_RefineArmor";
+		break;
+	case 3:
+		callfunc "F_RefineAccessory";
+		break;
+	case 4:
+		mes "[Refinador]";
+		mes "Volte quando quiser refinar!";
 		close;
 	}
-	if (BaseClass == Job_Swordman) {
-		mes "[Cebalis]";
-		mes " Alright!! ^EE0000Magnum Break^000000 is the BEST!! Now you're talking~!! You know your stuff, kid. HaHaHa~!";
-		next;
-		mes "[Cebalis]";
-		mes "You wanna know some useful information? Okay, okay lemme tell ya! The explosion from 'Magnum Break' has the Fire Property.";
-		next;
-		mes "[Cebalis]";
-		mes "So it won't be very effective against Water property monsters, but this is THE skill to use against Undead and Earth property monsters.!";
-		next;
-		mes "[Cebalis]";
-		mes "And most importantly, look around before you use it. Otherwise you'll be in BIG trouble~ ";
-		close;
-	}
-	mes "[Cebalis]";
-	mes "I'm right, aren't I?! ^EE0000Magnum Break^000000 is THE BEST!!! You know what you're talking about, eh? I don't know why this LARDFACE is sooooo stubborn.";
-	close;
+	end;
 }
 
--	script	::Soldier_izlude	-1,{
-	mes "[Soldier]";
-	mes "HeHeHeHe..HaHaHaHa ";
-	mes "Huh? Why am I so happy?";
-	mes "You wanna know?";
+izlude,132,142,1	script	Stylist#izlude	108,{
+	mes "[Estilista]";
+	mes "Quer mudar o visual na ilha?";
 	next;
-	if (select("Sure, why?:Not really, I don't care.") == 1) {
-		mes "[Soldier]";
-		mes "Ah~~ There's not much for us to do these days. You see, Merchants buy items dropped by monsters. But you knew that, right? ";
-		next;
-		if (select("Of course:Eh? Really?") == 1) {
-			mes "[Soldier]";
-			mes "HaHa~ In fact, that was actually part of our job. But there were more and more hunters who came to us in order to get paid and it became too much to handle.";
-			next;
-			mes "[Soldier]";
-			mes "We had to work overtime every day. Ah, it was a nightmare...! Anyway, the government eventually made a wise decision in creating the Registration System.";
-			next;
-			mes "[Soldier]";
-			mes "The Office of Prize Compensation only pays those who have the Registration. Of course, you'd have to be a merchant and stay in the same place all day long.";
-			next;
-			mes "[Soldier]";
-			mes "The Office gives away the registration to any merchant who fulfills those requirements. So nowadays, the hunters sell their goods to the registered merchants.";
-			next;
-			mes "[Soldier]";
-			mes "So nowadays, the hunters sell their goods to the registered merchants.  Not too many people come to us for that anymore.";
-			next;
-			mes "[Soldier]";
-			mes "I mean we are still busy, but that's nothing compared to how it was before. People who have felt suffering know how to appreciate even the slightest comfort.";
-			close;
-		}
-		mes "[Soldier]";
-		mes "What?! What do you mean you didn't know?! Well, you know you can get items by killing monsters. If you bring and sell those to a merchant, you can make some money. ";
-		next;
-		mes "[Soldier]";
-		mes "HaHa, in fact, that used to be part of our job. But there were more and more hunters who come in order to get paid, so it became too much to handle.";
-		next;
-		mes "[Soldier]";
-		mes "We had to work overtime every day. Ah, it was a nightmare...! Anyway, the government eventually made a wise decision in creating the Registration System.";
-		next;
-		mes "[Soldier]";
-		mes "The Office of Prize Compensation only pays those who have the Registration. Of course, you'd have to be a merchant and stay in the same place all day long.";
-		next;
-		mes "[Soldier]";
-		mes "The Office gives away the registration to any merchant who fulfills those requirements. So nowadays, the hunters sell their goods to the registered merchants.";
-		next;
-		mes "[Soldier]";
-		mes "So nowadays, the hunters sell their goods to the registered merchants.  Not too many people come to us for that anymore.";
-		next;
-		mes "[Soldier]";
-		mes "I mean we are still busy, but that's nothing compared to how it was before. People who have felt suffering know how to appreciate even the slightest comfort.";
+	mes "[Estilista]";
+	mes "Posso mudar seu cabelo, cor do cabelo e cor da roupa!";
+	next;
+	switch(select("Cortar cabelo:Mudar cor do cabelo:Mudar cor da roupa:Cancelar")) {
+	case 1:
+		callfunc "F_StylistHair";
+		break;
+	case 2:
+		callfunc "F_StylistHairColor";
+		break;
+	case 3:
+		callfunc "F_StylistClothColor";
+		break;
+	case 4:
+		mes "[Estilista]";
+		mes "Volte quando quiser mudar o visual!";
 		close;
 	}
-	mes "[Soldier]";
-	mes "Okay Good Bye~~";
-	close;
+	end;
 }
 
-// Inside Izlude
+izlude,134,132,1	script	Kafra Employee#izlude	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
+	next;
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
+	case 1:
+		callfunc "F_KafraTeleport";
+		break;
+	case 2:
+		callfunc "F_KafraStorage";
+		break;
+	case 3:
+		callfunc "F_KafraGuild";
+		break;
+	case 4:
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
+		close;
+	}
+	end;
+}
+
+// Lojas de Izlude
 //============================================================
-izlude_in,125,164,2	script	Aaron#izlude	65,{
-	mes "[Aaron]";
-	mes "Don't you think Strong VIT and training in a unique breathing method which enables quick HP recovery are the greatest advantages for a Swordman?";
-	next;
-	mes "[Aaron]";
-	mes "If you train your skills very hard, you can even see your HP recovering. The amount";
-	mes "recovered depends";
-	mes "vitality, or VIT.";
-	next;
-	mes "[Aaron]";
-	mes "So if you invest more of your stats in VIT, you'll recover more HP overall when resting.";
-	next;
-	mes "[Aaron]";
-	mes "But of course, it'd be good to have high Attack, wouldn't it? You can either acquire a good weapon or bring up your STR to support you Attack.";
-	next;
-	mes "[Aaron]";
-	mes "You know you'll need some strength anyway to swing good weapons easily, anyway.";
-	next;
-	mes "[Aaron]";
-	mes "Another important thing is how accurate you can hit your opponents. DEX is the key here. If you train DEX, then the gap between the MIN and MAX damage will also decrease.";
-	next;
-	mes "[Aaron]";
-	mes "Hm...";
-	mes "Are you bored by all this talk? Or do you want me to go on?";
-	next;
-	if (select("Tell me more please.:End conversation.") == 1) {
-		mes "[Aaron]";
-		mes "Hmm...";
-		mes "In that case, I'll explain about the other attributes to you briefly. In order to attack and evade quickly, you've gotta pay attention to AGI. ";
-		next;
-		mes "[Aaron]";
-		mes "In case you want to make more critical hits, it's a good idea to invest in LUK. INT also increases Max SP, which is needed to use various skills... But it's really up to you.";
-		close;
-	}
-	mes "[Aaron]";
-	mes "Okay then,";
-	mes "train hard~~";
-	close;
-}
-
-// Izlude Dungeon
-//============================================================
-izlu2dun,108,27,0	script	Sailor#2izlude	100,{
-	mes "[Sailor]";
-	mes "Wanna";
-	mes "head back?";
-	next;
-	if (select("Yeah, I'm tired to death.:Nope, I love this place!") == 1) {
-		if(checkre(0))
-			warp "izlude",197,210;
-		else
-			warp "izlude",176,182;
-		end;
-	}
-	close;
-}
+shop	Item Shop#izlude	-1,501:1000,502:500,503:500,504:300,505:300,506:300,545:1000,546:1000
+shop	Weapon Shop#izlude	-1,1101:5000,1102:5000,1103:5000,1104:5000,1105:5000,1106:5000,1107:5000,1108:5000,1109:5000,1110:5000,1111:5000,1112:5000,1113:5000,1114:5000,1115:5000,1116:5000,1116:5000,1117:5000,1118:5000,1119:5000,1120:5000,1121:5000,1122:5000,1123:5000,1124:5000,1125:5000,1126:5000,1127:5000,1128:5000,1129:5000,1130:5000,1131:5000,1132:5000,1133:5000,1134:5000,1135:5000,1136:5000,1137:5000,1138:5000,1139:5000,1139:5000,1140:5000,1141:5000,1142:5000,1143:5000,1144:5000,1145:5000,1146:5000,1147:5000,1148:5000,1149:5000,1150:5000,1151:5000,1152:5000,1153:5000,1154:5000,1155:5000,1155:5000,1156:5000,1157:5000,1158:5000,1159:5000,1160:5000,1161:5000,1162:5000,1163:5000,1164:5000,1165:5000,1166:5000,1167:5000,1168:5000,1169:5000,1170:5000,1171:5000,1172:5000,1173:5000,1174:5000,1175:5000,1176:5000,1177:5000,1178:5000,1179:5000,1179:5000,1180:5000,1181:5000,1182:5000,1183:5000,1184:5000,1185:5000,1186:5000,1187:5000,1188:5000,1189:5000,1190:5000,1191:5000,1192:5000,1193:5000,1194:5000,1195:5000,1196:5000,1197:5000,1198:5000,1199:5000,1200:5000,1201:5000,1202:5000,1203:5000,1204:5000,1205:5000,1205:5000,1206:5000,1207:5000,1208:5000,1209:5000,1210:5000,1211:5000,1212:5000,1213:5000,1214:5000,1215:5000,1216:5000,1217:5000,1218:5000,1219:5000,1220:5000,1221:5000,1222:5000,1223:5000,1224:5000,1225:5000,1226:5000,1227:5000,1228:5000,1229:5000,1230:5000,1231:5000,1232:5000,1233:5000,1234:5000,1235:5000,1236:5000,1237:5000,1238:5000,1239:5000,1240:5000,1241:5000,1242:5000,1243:5000,1244:5000,1245:5000,1245:5000,1246:5000,1247:5000,1248:5000,1249:5000,1250:5000,1251:5000,1252:5000,1253:5000,1254:5000,1255:5000,1256:5000,1258:5000,1259:5000,1260:5000,1261:5000,1262:5000,1263:5000,1264:5000,1265:5000,1266:5000,1267:5000,1267:5000,1268:5000,1269:5000,1270:5000,1271:5000,1272:5000,1273:5000,1274:5000,1275:5000,1276:5000,1277:5000,1278:5000,1279:5000,1280:5000,1281:5000,1282:5000,1283:5000,1284:5000,1285:5000,1286:5000,1287:5000,1288:5000,1289:5000,1290:5000,1291:5000,1292:5000,1293:5000,1294:5000,1295:5000,1296:5000,1297:5000,1298:5000,1299:5000,1300:5000
+shop	Armor Shop#izlude	-1,2101:5000,2102:5000,2103:5000,2104:5000,2105:5000,2106:5000,2107:5000,2108:5000,2109:5000,2110:5000,2111:5000,2112:5000,2113:5000,2114:5000,2115:5000,2116:5000,2117:5000,2118:5000,2119:5000,2120:5000,2121:5000,2122:5000,2123:5000,2124:5000,2125:5000,2126:5000,2127:5000,2128:5000,2129:5000,2130:5000,2131:5000,2132:5000,2133:5000,2134:5000,2134:5000,2135:5000,2136:5000,2137:5000,2138:5000,2139:5000,2140:5000,2141:5000,2142:5000,2143:5000,2144:5000,2145:5000,2146:5000,2147:5000,2148:5000,2149:5000,2150:5000,2151:5000,2152:5000,2153:5000,2154:5000,2155:5000,2156:5000,2157:5000,2158:5000,2159:5000,2160:5000,2161:5000,2162:5000,2163:5000,2164:5000,2165:5000,2166:5000,2167:5000,2168:5000,2169:5000,2170:5000,2171:5000,2172:5000,2173:5000,2174:5000,2175:5000,2176:5000,2177:5000,2178:5000,2179:5000,2180:5000,2181:5000,2182:5000,2183:5000,2184:5000,2185:5000,2186:5000,2187:5000,2188:5000,2189:5000,2190:5000,2191:5000,2192:5000,2193:5000,2194:5000,2195:5000,2196:5000,2197:5000,2198:5000,2199:5000,2200:5000,2201:5000,2202:5000,2203:5000,2204:5000,2205:5000,2206:5000,2207:5000,2208:5000,2209:5000,2210:5000,2211:5000,2212:5000,2213:5000,2214:5000,2215:5000,2216:5000,2217:5000,2218:5000,2219:5000,2220:5000,2221:5000,2222:5000,2223:5000,2224:5000,2225:5000,2226:5000,2227:5000,2228:5000,2229:5000,2230:5000,2231:5000,2232:5000,2233:5000,2234:5000,2235:5000,2236:5000,2237:5000,2238:5000,2239:5000,2240:5000,2241:5000,2242:5000,2243:5000,2244:5000,2245:5000,2246:5000,2247:5000,2248:5000,2249:5000,2250:5000,2251:5000,2252:5000,2253:5000,2254:5000,2255:5000,2256:5000,2257:5000,2258:5000,2259:5000,2260:5000,2261:5000,2262:5000,2263:5000,2264:5000,2265:5000,2266:5000,2267:5000,2268:5000,2269:5000,2270:5000,2271:5000,2272:5000,2273:5000,2274:5000,2275:5000,2276:5000,2277:5000,2278:5000,2279:5000,2280:5000,2281:5000,2282:5000,2283:5000,2284:5000,2285:5000,2286:5000,2287:5000,2288:5000,2289:5000,2290:5000,2291:5000,2292:5000,2293:5000,2294:5000,2295:5000,2296:5000,2297:5000,2298:5000,2299:5000,2300:5000
+shop	Tool Shop#izlude	-1,999:50,713:300,714:300,715:300,716:300,717:300,718:300,719:300,720:300,721:300,722:300,723:300,724:300,725:300,726:300,727:300,728:300,729:300,730:300,731:300,732:300,733:300,734:300,735:300,736:300,737:300,738:300,739:300,740:300,741:300,742:300,743:300,744:300,745:300,746:300,747:300,748:300,749:300,750:300,751:300,752:300,753:300,754:300,755:300,756:300,757:300,758:300,759:300,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,786:300,787:300,788:300,789:300,790:300,791:300,792:300,793:300,794:300,795:300,796:300,797:300,798:300,799:300,800:300,801:300,802:300,803:300,804:300,805:300,806:300,807:300,808:300,809:300,810:300,811:300,812:300,813:300,814:300,815:300,816:300,817:300,818:300,819:300,820:300,821:300,822:300,823:300,824:300,825:300,826:300,827:300,828:300,829:300,830:300,831:300,832:300,833:300,834:300,835:300,836:300,837:300,838:300,839:300,840:300,841:300,842:300,843:300,844:300,845:300,846:300,847:300,848:300,849:300,850:300,851:300,852:300,853:300,854:300,855:300,856:300,856:300,857:300,858:300,859:300,860:300,861:300,862:300,863:300,864:300,865:300,866:300,867:300,868:300,869:300,870:300,871:300,872:300,873:300,874:300,875:300,876:300,877:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,909:300,910:300,911:300,912:300,913:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,925:300,926:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,935:300,936:300,937:300,938:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300
+shop	Bar#izlude	-1,506:500,512:500,513:500,515:500,516:500,517:500,518:500,519:500,520:500,521:500,522:500,523:500,524:500,525:500,526:500,527:500,528:500,529:500,529:500,530:500,531:500,532:500,533:500,534:500,534:500,535:500,536:500,537:500,538:500,539:500,540:500,541:500,542:500,543:500,544:500,545:500,546:500,547:500,548:500,549:500,550:500,551:500,552:500,553:500,554:500,555:500,556:500,557:500,558:500,559:500,560:500,561:500,562:500,563:500,564:500,565:500,566:500,567:500,568:500,569:500,570:500,571:500,572:500,573:500,574:500,575:500,576:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,639:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,757:500,758:500,759:500,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,910:300,911:300,912:300,913:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,925:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,935:300,936:300,937:300,938:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300

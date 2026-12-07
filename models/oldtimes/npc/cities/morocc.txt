@@ -1,782 +1,245 @@
-//===== rAthena Script =======================================
-//= Morocc Town
-//===== By: ==================================================
-//= kobra_k88; L0ne_W0lf
-//===== Current Version: =====================================
-//= 2.2
-//===== Compatible With: =====================================
-//= rAthena Project
+//===== BAthena Script =======================================
+//= Morocc City
 //===== Description: =========================================
-//= [Official Conversion]
-//= Morocc Town NPCs
-//===== Additional Comments: =================================
-//= Fully working
-//= Fixed Lapidary sprite, Implemented ANTHELL trigger
-//= (in both NPC/Warps) [Lupus]. Removed it from NPC and put in Warp
-//= 1.3 Removed some NPC due to Assassin Job Quest [kobra_k88]
-//= 1.3b mobs name corrected [Lupus], 1.3c - Adv classes support
-//= 1.4 Fixed typos [Nexon]
-//= 1.5 Added a lvl 4 weapon quest related NPC [MasterOfMuppets]
-//= 1.6 Added Bartender NPC, made by Persian69 [Vicious_Pucca]
-//= 1.7 Removed Duplicates [Silent]
-//= 1.8 Rescripted to Aegis 10.3 Standards. [L0ne_W0lf]
-//= 1.9 Removed duplicate NPC, changed temp char vars to temp npc. [L0ne_W0;f]
-//= 2.0 Fixed bad NPC header data to comply with rev. 11603. [L0ne_W0lf]
-//= 2.0a Fixed outdated info about Milk [Lupus]
-//= 2.1 Updated/Added NPCs for episode 12.1. [L0ne_W0lf]
-//= 2.2 Removed duplicate bartender NPC. (bugreport:4555) [L0ne_W0lf]
+//= NPCs in Morocc (Tradução PT-BR estilo bRO)
+//===== Changelogs: ==========================================
+//= 3.0 Tradução PT-BR estilo bRO [BAthena Team]
 //============================================================
 
 // Morocc
 //============================================================
 morocc,150,120,5	script	Soldier - Morocc#01::MocSoldier	707,3,3,{
-	mes "[Morocc Soldier]";
-	mes "Hey, you! Stop there.";
+	mes "[Soldado de Morocc]";
+	mes "Ei, você! Pare aí.";
 	next;
-	mes "[Morocc Soldier]";
-	mes "This is a restricted area. You can't come any further!";
+	mes "[Soldado de Morocc]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
 	close;
 
 OnTouch_:
-	mes "[Morocc Soldier]";
-	mes "Hey, you! Stop there.";
+	mes "[Soldado de Morocc]";
+	mes "Ei, você! Pare aí.";
 	next;
-	mes "[Morocc Soldier]";
-	mes "This is a restricted area. You can't come any further!";
+	mes "[Soldado de Morocc]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
 	close;
 }
 
 morocc,202,244,0	script	Volunteer - Morocc#01	745,{
-	mes "[Morocc Volunteer]";
-	mes "After that terrible incident wiped out the entire Morocc, Rune-Midgarts Kingdom has gathered us volunteers to help restorations.";
+	mes "[Voluntário de Morocc]";
+	mes "Depois daquele terrível incidente que destruiu Morocc, o Reino de Rune-Midgarts nos reuniu como voluntários para ajudar na reconstrução.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "As important as it seems, everyone's being careful but there are always some that really don't realize the situation, don't you think?";
+	mes "[Voluntário de Morocc]";
+	mes "Por mais importante que pareça, todos estão sendo cuidadosos, mas sempre tem alguns que não percebem a gravidade da situação, não acha?";
 	close;
 }
 
 morocc,88,133,3	script	Volunteer - Morocc#02	748,{
-	mes "[Morocc Volunteer]";
-	mes "We're... We're flooded with work...";
+	mes "[Voluntário de Morocc]";
+	mes "Nós estamos... Estamos afundados em trabalho...";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "This work's like never-ending, no matter how hard we try!!!";
-	mes "People of Rune-Midgarts!! Please lend us a helping hand!!";
+	mes "[Voluntário de Morocc]";
+	mes "Esse trabalho parece não ter fim, não importa o quanto tentemos!!!";
+	mes "Povo de Rune-Midgarts!! Por favor, nos dê uma ajuda!!!";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Haw.... Whew... Ugh...";
+	mes "[Voluntário de Morocc]";
+	mes "Ufa... Aff... Argh...";
 	close;
 }
 
 morocc,202,110,0	script	Volunteer - Morocc#03	730,{
-	mes "[Morocc Volunteer]";
-	mes "We're still unable to estimate the overall damage.";
+	mes "[Voluntário de Morocc]";
+	mes "Ainda não conseguimos estimar o dano total.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Adventurers' Union and Prontera Kingdom are putting their efforts on restorations as well as restraints of the original cause of the disaster.";
+	mes "[Voluntário de Morocc]";
+	mes "A União dos Aventureiros e o Reino de Prontera estão colocando esforços na reconstrução, assim como no controle da causa original do desastre.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Unless we settle the original cause, the damage will even spread out of Morocc. The only thing left is to get worse.";
+	mes "[Voluntário de Morocc]";
+	mes "A menos que resolvamos a causa original, o dano vai se espalhar além de Morocc. A única coisa que nos resta é piorar.";
 	close;
 }
 
 morocc,268,287,3	script	Volunteer - Morocc#04	727,{
-	mes "[Morocc Volunteer]";
-	mes "As bad as it seems, we can't even ask for more support.";
-	mes "This sure must be the worst thing ever happened in Rune-Midgarts' history.";
+	mes "[Voluntário de Morocc]";
+	mes "Por pior que pareça, não podemos nem pedir mais apoio.";
+	mes "Essa deve ser a pior coisa que já aconteceu na história de Rune-Midgarts.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "I wish I knew how bad the damage is, but we can't even estimate it. It's like shovelling sand against the tide..";
+	mes "[Voluntário de Morocc]";
+	mes "Eu queria saber o quão ruim é o dano, mas não conseguimos nem estimar. É como enxugar gelo...";
 	close;
 }
 
 morocc,37,287,0	script	Volunteer - Morocc#05	79,{
-	mes "[Morocc Volunteer]";
-	mes "The town's all shattered, but the real problem is the towners.";
+	mes "[Voluntário de Morocc]";
+	mes "A cidade tá toda destruída, mas o verdadeiro problema são os moradores.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "It's a real pity to see those victims of the destroyed town, but the witnesses of the disaster are so much shocked. They're simply not normal now.";
+	mes "[Voluntário de Morocc]";
+	mes "Dá pena ver as vítimas da cidade destruída, mas as testemunhas do desastre estão em choque. Elas simplesmente não estão normais agora.";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "People are scared to death, but those are fortunate at least.. cause.. many others got mentally ill and stuff..";
+	mes "[Voluntário de Morocc]";
+	mes "É uma situação muito triste...";
 	close;
 }
 
-morocc,223,102,0	script	Volunteer - Morocc#06::MocVolunteer	741,{
-	mes "[Morocc Volunteer]";
-	mes "Ugh.. It's kinda spooky, here.. Even this dry wind of the desert seems to have a dark nature.";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "Ooh!! Something... I can feel something! The dark and gloomy air flowing around this town is actually giving me a musical motiff!";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "Right, I think you should hear it! The title is.. 'The Rhapsody of Morocc Satan's Rebirth'!!";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "When finally wake up, it's just the same darkness";
-	mes "Failed to be reborn at the same place,";
-	mes "Gotta try harder and harder, never ever give up,";
-	mes "But even after hundreds and thousands of trying,";
-	mes "The great Satan of Morocc can't revive~";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "My stupid button men are useless,";
-	mes "Against those adventurers,";
-	mes "This time I must revive,";
-	mes "Cracking the time and the space,";
-	mes "Will be saved for the last~~~";
-	next;
-	mes "[Ringing Voice]";
-	mes "Be quiet! Can't you see what's going on?!";
-	specialeffect EF_HIT2,AREA,"Volunteer - Morocc#06";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "Heyyy, you're being too harsh, Se�orita. Your fist may be as fragile as you are, but it sure can hurt somebody.";
-	next;
-	mes "[Ringing Voice]";
-	mes "Anyways, isn't that a crib? I think I heard something like that before..";
-	next;
-	mes "[Morocc Volunteer]";
-	mes "No, No way!? It,, sure is not!";
-	close;
-}
-
-morocc,226,102,4	duplicate(MocVolunteer)	Volunteer - Morocc#07	726
-
-moc_ruins,123,154,0	script	Young Man#moc01	99,{
-	mes "[Young Man]";
-	mes "The town's completely destroyed, but that giant triangular structure hasn't been harmed at all. Maybe it's protected by some kinda special power.";
-	next;
-	mes "[Young Man]";
-	mes "You know...Those giant, triangular buildings at the NorthWest corner of Morocc known are known to us as Pyramids...";
-	next;
-	mes "[Young Man]";
-	mes "Those things have been around here for thousands and thousands of years. No one knows when and why they were built, or who built them.";
-	next;
-	mes "[Young Man]";
-	mes "All we know is that tons of monsters live inside those weird buildings. You might wanna stay away from those really dangerous places.";
-	next;
-	mes "[Young Man]";
-	mes "Those monsters in the Pyramid would be very, very sensitive to sweet flash smell of people....";
-	close;
-}
-
-moc_ruins,128,153,0	script	Grampa#moc	61,{
-	mes "[Old Scholar]";
-	mes "I've devoted my life to researching the mysterious pyramids near Morocc. I haven't been able to concretely confirm anything yet, but...";
-	next;
-	mes "[Old Scholar]";
-	mes "I'm sure that the largest pyramid contains the tomb of the ancient king, Osiris! I'm willing to stake my life on it!";
-	close;
-}
-
-moc_ruins,132,144,0	script	Wolf Young Man#moc	85,{
-	mes "[Young Man]";
-	mes "I remember I said the bandits of desert are the desert wolves.. Those bastards always roam around in a bunch and they would get so cruel and outrageous if one of them got attacked.";
-	next;
-	mes "[Young Man]";
-	mes "They are so vicious, and I'm telling ya, I'm no kidding. You can only find some bones and rotten milk in the backpack after these wolves sweep through.";
-	mes "Those things are so mean and vicious..";
-	next;
-	mes "[Young Man]";
-	mes "But the thing is that.. I even kinda feel those merciless cold-blooded monsters are nothing to be afraid of, compared to what has happened in Morocc. Morocc is already a hell.";
-	close;
-}
-
-moc_ruins,115,144,3	script	Muka Young Man#moc	83,{
-	mes "[Young Man]";
-	mes "I work in the trading business, so I always have to cross the hot, dry Morocc Desert on business.";
-	next;
-	mes "[Young Man]";
-	mes "But I can't do that anymore.";
-	next;
-	mes "[Young Man]";
-	mes "Now that I can't, I kind of miss the old days.";
-	next;
-	mes "[Young Man]";
-	mes "Like this one time, while I was in the middle of the desert, I got so thirsty that I caught a cactus.. but before I was able to cut it, it slapped me! Then it shot me in the arse with all these needles...";
-	next;
-	mes "[Young Man]";
-	mes "Later, I learned that it wasn't a normal cactus I found, but the monster we call 'Muka.'";
-	mes "Now I come to think of it, it was fun as much as dangerous.";
-	close;
-}
-
-moc_ruins,109,138,0	script	Diamond Young Man#moc	99,{
-	mes "[Young Man]";
-	mes "The undisputed queen of jewels has to be the Diamond. After looking at it just once, no one can deny its beauty.";
-	next;
-	mes "[Young Man]";
-	mes "Many factors determine its value, but the most important thing is its size.";
-	next;
-	mes "[Young Man]";
-	mes "It should also be a perfect crystal, not cracked or chipped, if you want to sell the Diamond for a lot of zeny.";
-	next;
-	mes "[Young Man]";
-	mes "But look! The hardest stone in the world got broken in two!";
-	next;
-	mes "[Young Man]";
-	mes "I know it's not the time to worry about some gemstones but.. this.. was my everything..";
-	close;
-}
-
-morocc,54,251,0	script	Young Man#moc02	89,{
-	mes "[Drunken Young Man]";
-	mes "Wait a second..! Are you perhaps an adventurer? Welcome! How's your trip?";
-	mes "Heh heh~ Let me tell you a story. You know I just got out of that Tavern, there, huh?";
-	next;
-	mes "[Drunken Young Man]";
-	mes "I heard the Satan Morocc has revived. It just got out of cracking the time and the space blar... hic~";
-	next;
-	mes "[Drunken Young Man]";
-	mes "Ah... I kinda wanna see that Satan with my own eyes, but! I really shouldn't. I shouldn't even dream of seeing that Satan in person.";
-	next;
-	mes "[Drunken Young Man]";
-	mes "But I think there'd be nothing to lose if you, a person of bravery, who came through the wile desert try to find it, don't you think? Teehee~ Don't forget to buy me a drink when you find it!";
-	mes "Hic!";
-	next;
-	mes "[Drunken Young Man]";
-	mes "Anyway, do you know where we are? I just had a little drink at a tavern, but all of a sudden, the whole town's disappeared when I got out.. or, some five hundred years have passed???!";
-	close;
-}
-
-moc_ruins,94,117,0	script	Pale Looking Young Man	48,{
-	mes "[Pale-looking Young Man]";
-	mes "... That day... I saw the bloody moon in the sky. It was too silent that it felt so spooky.";
-	next;
-	mes "[Pale-looking Young Man]";
-	mes "Not even a whistle of dry wind, and the air so heavy and stuffy, I could hardly breathe.";
-	next;
-	mes "[Pale-looking Young Man]";
-	mes "But then, Bang! It was right that time that I saw the enormous amount of smoke rising up at the Castle of Morocc with an earsplitting sound.";
-	next;
-	mes "[Pale-looking Young Man]";
-	mes "All happened so fast. The Oasis of the Castle was all dried up and the town was destroyed. And... and that voice... I heard a voice.";
-	next;
-	mes "[Pale-looking Young Man]";
-	mes "Blood... Blood is what it takes to pay for the soul... and that dark sound of laughter...";
-	mes "Aah!!! It's... It's still ringing in my ears!!! Aahhhhh!!!!";
-	next;
-	mes "- It'd be better not to disturb him anymore -";
-	close;
-}
-
-moc_ruins,115,82,0	script	Little Girl#moc	703,{
-	mes "[Little Girl]";
-	mes "-Crying-";
-	next;
-	mes "[Little Girl]";
-	mes "I'm so scared! Where's mom and dad...! hhooooo... Where's our house...";
-	next;
-	mes "[Little Boy]";
-	mes "Please stop crying, Eliese... You could even faint if you cry all day long, you know...";
-	next;
-	mes "[Little Girl]";
-	mes "No! No... Mommy... Daddy....";
-	close;
-}
-
-moc_ruins,118,82,1	script	Little Boy#moc	706,{
-	mes "[Little Boy]";
-	mes "............... Let's stop crying, Eliese...";
-	next;
-	mes "[Little Girl]";
-	mes "Nooooooo... Mommy... Daddy....!!";
-	next;
-	mes "[Little Boy]";
-	mes "Mom and Dad are now...";
-	next;
-	mes "[Little Girl]";
-	mes "No...... noooooo...";
-	next;
-	mes "[Little Boy]";
-	mes "Right, you love ice-cream, don't you? I.. I can get you an ice-cream if you stop crying. Don't cry, Eliese, please.. Ok? Don't...";
-	close;
-}
-
-moc_ruins,121,116,4	script	Picky Lady#moc	66,{
-	mes "[Syvia]";
-	mes "The fields of Rune-Midgarts are infested with wild and dangerous monsters..But, you've got to admit a bunch of them are soooo cute!";
-	mes "You know, like how Spore sticks out its tongue after you kill it..";
-	next;
-	mes "[Syvia]";
-	mes "Or, how little Picky wears that tiny egg shell sometimes?..";
-	next;
-	mes "[Syvia]";
-	mes "I can't believe what just has happened.. Our town used to be the one with those cute little monsters, not that kinda of vicious dreadful Evil sleeping in! Whew...";
-	next;
-	mes "[Syvia]";
-	mes "I'm so scared... I just wanna ease my mind watching over those cute little Porings...";
-	next;
-	switch(select("What about Angeling?:How about Ghostring?:Quit Conversation")) {
-	case 1:
-		mes "[Syvia]";
-		mes "Ooh! Angeling is just like Poring, except it has angel wings! Of course, I don't know if they can actually fly..";
-		next;
-		mes "[Syvia]";
-		mes "Angelings are rarely seen, but can be found among large groups of Porings living in one of the fields south of Prontera.";
-		mes "Angeling is a high level monster with Holy property, so it's immune to most magic, aside from spells that have Neutral or Shadow attack properties.";
-		next;
-		mes "[Syvia]";
-		mes "Hehe~ Don't you think I know a lot about Porings? I love them soooo much";
-		next;
-		mes "[Syvia]";
-		mes "Hehe... Poring... Hee......";
-		close;
-	case 2:
-		mes "[Syvia]";
-		mes "Ghostring is an evil ghost Poring. It's rarely seen, but can be found among mass groups of Porings living in one of the fields south of Prontera.";
-		next;
-		mes "[Syvia]";
-		mes "Ghostring is a high-leveled monster with the Ghost property, so it can withstand all physical attacks.";
-		mes "Damage can only be caused to Ghostring through magic spells or weapons with an a specific property.";
-		next;
-		mes "[Syvia]";
-		mes "Hehe~ Don't you think I know a lot about Porings? I love them soooo much~";
-		next;
-		mes "[Syvia]";
-		mes "Hehe... Poring... Teehee......";
-		close;
-	case 3:
-		mes "[Syvia]";
-		mes "Hehe... Poring... Teehee......";
-		close;
-	}
-}
-
-moc_ruins,155,107,4	script	Ant Man#moc	47,{
-	mes "[Akira]";
-	mes "Hey, you. Did you cross the desert?";
-	next;
-	mes "[Akira]";
-	mes "When you walk through the desert about one map North and 3 maps East, you'll find the entrance to Ant Hell.";
-	next;
-	mes "[Akira]";
-	mes "There are two different entrances to the Ant Hell. When you get inside, the 1st and the 2nd underground levels of winding looking caves are connected to each other.";
-	next;
-	mes "[Akira]";
-	mes "I'm really wondered how those entrances are after the horrible destruction, but I can't go out.. If you ever hear anything about it, please get me informed.";
-	next;
-	switch(select("About 'Ant Hell':About Ants:End Conversation")) {
-	case 1:
-		mes "[Akira]";
-		mes "That cave is sure a dangerous hell, sticky and all... There are 2 underground levels.";
-		mes "Just head East till you see the bridge which connects to the Payon Forest.";
-		next;
-		mes "[Akira]";
-		mes "In the map right before that bridge, head north to find the entrance to Ant Hell, though I'm not sure if it's still there.";
-		close;
-	case 2:
-		mes "[Akira]";
-		mes "Ant Hell is swarming with Ant monsters. You'll notice that they all classed with different names...";
-		next;
-		mes "[Akira]";
-		mes "Andre is the weakest, Piere is comparatively average, and Deniro is the strongest Ant. Keep that in mind so you can fight the Ants suitable to your level.";
-		next;
-		mes "[Akira]";
-		mes "Andre is colored in Ivory, Yellowish Green is Piere, and the Red one is Deniro.";
-		mes "It's really easy to distinguish those from Bitata, the common ants because they look very different.";
-		next;
-		mes "[Akira]";
-		mes "Oh, and those ants are greedy as Porings and will try to steal your items, so keep that in mind.";
-		next;
-		mes "[Akira]";
-		mes "If you ever, could cross the desert without any disturbances from the Satan...";
-		close;
-	case 3:
-		mes "[Akira]";
-		mes "There's also an old man called Guias, the spirit of the earth. He's pretty hard to deal with.";
-		next;
-		mes "[Akira]";
-		mes "Sharp teeth and strong jaws of the ants would be something that you should be careful of, but the shovelling skills of that old grandpa is very strong that you should watch out.";
-		next;
-		mes "[Akira]";
-		mes "...Well, what am I talking about? What is left to be afraid when the Satan of Morocc is revived? Huh..huhhuh...";
-		close;
-	}
-}
-
-moc_ruins,143,43,4	script	Assassin Boy#moc	118,{
-	mes "[Slayer Kid]";
-	mes "Unbeatable in man-to-man fights, Assassins always overcome their enemies! Erm, always overcome their enemies without a trace.";
-	next;
-	mes "[Slayer Kid]";
-	mes "But what did they do when this destruction happened in Morocc!!!";
-	next;
-	switch(select("?????:Where I can find the Assassin clan?:End Conversation")) {
-	case 1:
-		mes "[Slayer Kid]";
-		mes "I hear Assassins practice killing people, quietly and stealthfully..";
-		next;
-		mes "[Slayer Kid]";
-		mes "I left home three years ago, and have been searching for their secret base ever since...";
-		mes "Are they really that invisible?!";
-		next;
-		mes "[Slayer Kid]";
-		mes "Well.. Maybe it'd too late now..";
-		mes "Now that the whole town's destroyed... I don't even care what happens next...";
-		close;
-	case 2:
-		mes "[Slayer Kid]";
-		mes "You know what...";
-		mes "It seemed to be impossible to find.";
-		next;
-		mes "[Slayer Kid]";
-		mes "Well, I hear that if you leave this town and go 2 maps east, and then 2 maps South, you should be able to find it..";
-		next;
-		mes "[Slayer Kid]";
-		mes "The 'Mirage Tower,' the head building of Sograt Desert, is supposed to appear in this awesome sandstorm! But, I still haven't found it.";
-		next;
-		mes "[Slayer Kid]";
-		mes "If you find them, and the clan master thinks you're qualified, you can become an Assassin! Or, at least, I think..";
-		next;
-		mes "[Slayer Kid]";
-		mes "And I hear the coolest Assassin of them all is the Assassin Cross! But, that's even a bigger mystery~ You won't be able to see them unless you're a great thief!";
-		next;
-		mes "[Slayer Kid]";
-		mes "But then... What the hell were they doing when Morocc was destroyed?!!!";
-		close;
-	case 3:
-		mes "[Slayer Kid]";
-		mes "Assassin is one of the advanced jobs for Thief, and specializes in fighting with Neutral and Poison property attacks.";
-		next;
-		mes "[Slayer Kid]";
-		mes "They're also very sneaky! I hear that they're able to cloak so that no one can see them!";
-		next;
-		mes "[Slayer Kid]";
-		mes "But then... What the hell were they doing when Morocc was destroyed?!!!";
-		close;
-	}
-}
-
-moc_ruins,173,141,4	script	Dimitri#moc	49,{
-	mes "[Dimitri]";
-	mes "The desert of Morocc has the highest average temperature in Midgard. You might as well think twice before you sit on the sand in the middle of the desert, cause your ass will be toasted.";
-	next;
-	switch(select("About the desert sands:About the remedy for Fatigue:End Conversation")) {
-	case 1:
-		mes "[Dimitri]";
-		mes "......What I mean is that...";
-		mes "It seems like it should be all burnt, but it's not!";
-		next;
-		mes "[Dimitri]";
-		mes "You can sit down and take a rest whenever you need to and your ass won't burn. I guess the Morocc sand doesn't conduct heat as much as it should.";
-		next;
-		mes "[Dimitri]";
-		mes "That's why everyone could recover the HP and SP in the middle of desert.";
-		next;
-		mes "[Dimitri]";
-		mes "Now I come to think of it, maybe the reason why Morocc has exceptionally high average temperature is because that Satan is sealed within.";
-		close;
-	case 2:
-		mes "[Dimitri]";
-		mes "Recovery!";
-		mes "That's what the potions are for!";
-		mes "Red Potions have become steadily popular since they're so affordable, even though they only recover a little bit of HP.";
-		next;
-		mes "[Dimitri]";
-		mes "Try this bottle of ice-cold potion when you go into the Oasis around the Pyramid...";
-		mes "Yeah.. you want this bad.. but the situation's not good...";
-		close;
-	case 3:
-		mes "[Dimitri]";
-		mes "Sometimes 'Milk' comes out of 'PecoPeco's Egg.' Now..";
-		mes "I'm not sure how the cow's milk comes out of some bird's egg...";
-		next;
-		mes "[Dimitri]";
-		mes "I may not be a man of science, but how is that even possible?.";
-		mes "I mean, did the Milk come prepackaged with the egg, or did it get in there somehow?..";
-		mes "Oh, whatever.. It's just not the time for this.";
-		close;
-	}
-}
-
-moc_ruins,174,120,4	script	Fly Man#moc	54,{
-	mes "[Armani]";
-	mes "Ooh, Woooowwww.";
-	next;
-	mes "[Armani]";
-	mes "I... I really saw it.... The Fly Lord gets shattered in pieces in a blink of an eye...";
-	next;
-	mes "[Armani]";
-	mes "What is really going on? Would it be possible for us to survive??";
-	next;
-	switch(select("The Fly Lord?!")) {
-	case 1:
-		mes "[Armani]";
-		mes "Yes, yes! I'm talking about the Dragon Fly, master of all flies!!";
-		mes "The Dragon Fly is a special one that stays in the North-east of the town.";
-		next;
-		mes "[Armani]";
-		mes "It's so much stronger than the other flies.";
-		next;
-		mes "[Armani]";
-		mes "And when you kill it, there's even a chance that you might earn a ^880000Clip^000000 item!";
-		next;
-		mes "[Armani]";
-		mes "Anyways, don't you think the Satan Morocc is so cruel?";
-		mes "They may not be the same kind, but still isn't it cruel to take that monster's soul with a single blow?";
-		next;
-		mes "[Armani]";
-		mes "What should we do when this dreadful evil has come to life again!";
-		close;
-	}
-}
-
-moc_ruins,173,70,4	script	Uncle Morocc#moc	48,{
-	mes "[Phlanette]";
-	mes "Morocc is located in an extremely dry region, surrounded by desert.";
-	mes "No place in the world is as hot as Morocc.";
-	next;
-	mes "[Phlanette]";
-	mes "I have a hunch that this hot and dry climate in Morocc is because of that Satan sealed deeper underground for so long.";
-	next;
-	switch(select("Tell me about the desert.:Quit Conversation")) {
-	case 1:
-		mes "[Phlanette]";
-		mes "Um.. I'll briefly tell ya about the desert if you want to know.";
-		mes "Due to low annual rainfall, low humidity and high evaporation rate, little vegetation can be found in the desert.";
-		next;
-		mes "[Phlanette]";
-		mes "Nonetheless, there are a few hardy plants that can survive and grow in the desert.";
-		next;
-		mes "[Phlanette]";
-		mes "Unfortunately some of those plants growing around Morocc have been mutated into monsters.";
-		mes "One of those is Muka, the mutated cactus..";
-		next;
-		mes "[Phlanette]";
-		mes "However, now that the Satan has revived, no one's sure of what changes would be made in the life cycles of Morocc.";
-		close;
-	case 2:
-		mes "[Phlanette]";
-		mes "Here and there!";
-		mes "Sand everywhere...";
-		mes "Oh, I curse you, the desert of Morocc!!";
-		mes "Damn you!";
-		next;
-		mes "[Phlanette]";
-		mes "But our of all this hatred, I didn't want it to be completely destroyed...";
-		next;
-		mes "[Phlanette]";
-		mes "How come it's never possible to know its value while it's still around?";
-		close;
-	}
-}
-
-moc_fild16,199,212,4	script	 Uncle Assassin#moc	55,{
-	mes "[Hashisid]";
-	mes "...Assassins are trained";
-	mes "to approach their enemies stealthily,";
-	mes " as well as";
-	mes "to shroud their intent.";
-	mes "For this purpose,";
-	mes "we never";
-	mes "look our targets in the eye.";
-	next;
-	switch(select("Notion of Assassin:Quit Conversation")) {
-	case 1:
-		mes "[Hashisid]";
-		mes "Well, then..";
-		mes "I'll tell you what it is!";
-		mes "Assassins ..";
-		mes "may be commonly known as";
-		mes "infiltrators and murderers";
-		mes "who kill without remorse.";
-		next;
-		mes "[Hashisid]";
-		mes "In actuality,";
-		mes "the Assassin clan";
-		mes "is forbidden to harm innocent people,";
-		mes "or at least,";
-		mes "not without good reason";
-		next;
-		mes "[Hashisid]";
-		mes "Our true directive is to assassinate evil creatures,";
-		mes "and to use our stealth to gather intelligence";
-		mes "for the good of all Rune-Midgarts.";
-		close;
-	case 2:
-		mes "[Hashisid]";
-		mes "Once upon a time,";
-		mes "our ancestors would";
-		mes "smoke tobacco called 'Hashish'";
-		mes "before performing their duties.";
-		mes "However, we no longer do so,";
-		mes "since insect or animal monsters are";
-		mes "very sensitive to the smell.";
-		next;
-		mes "[Hashisid]";
-		mes "We strictly prohibit";
-		mes "smoking or eating";
-		mes "anything that has";
-		mes "strong smell...";
-		mes "If you ever,";
-		mes "try eating those";
-		mes "smelly garlic bread with spices,";
-		next;
-		mes "[Hashisid]";
-		mes "and try hiding against";
-		mes "those wild boars or wolves,";
-		mes "believe me,";
-		mes "you'll be ripped in pieces.";
-		close;
-	}
-}
-
-moc_fild16,211,254,4	script	Assassin#07rhea_30	118,{
-	mes "[La Conte]";
-	mes "Once Thiefs are promoted";
-	mes "to Assassins, which is very professional";
-	mes "they will be able to vary their battle style.";
-	mes "their battle style.";
-	mes "There are 2 main battle styles available to Assassins.";
-	mes "They may either wield dual daggers,";
-	mes "or fight with a set of Katars!";
-	next;
-	switch(select("Specialty of Katar:Specialty of Dual Daggers:Quit Conversation")) {
-	case 1:
-		mes "[La Conte]";
-		mes "A set of Katars is";
-		mes "worn on both of the hands,";
-		mes "and allows Assassins";
-		mes "to quickly slash their enemies.";
-		mes "Anyone can buy a basic set of Katars";
-		mes "in Morocc somewhere.";
-		mes "Of course, only Assassins can use them.";
-		next;
-		mes "[La Conte]";
-		mes "The right Katar";
-		mes "usually does more damage,";
-		mes "while the left Katar";
-		mes "is used for the follow-through.";
-		mes "But since Katars are equipped on both hands,";
-		mes "you can't equip a shield or an extra weapon.";
-		next;
-		mes "[La Conte]";
-		mes "Compared to Dual Daggers,";
-		mes "Katars have faster attack speed.";
-		mes "Also, the ^663399Sonic Blow^000000 skill";
-		mes "can only be used with Katars.";
-		next;
-		mes "[La Conte]";
-		mes "You can learn the Sonic Blow skill";
-		mes "at ^663399Level 4 Katar Mastery^000000.";
-		mes "If you're an Assassin,";
-		mes "it's a handy skill to know.";
-		next;
-		mes "[La Conte]";
-		mes "Sonic Blow is the skill";
-		mes "that inflicts 8 continuous hits of";
-		mes "Neutral damage.";
-		close;
-	case 2:
-		mes "[La Conte]";
-		mes "Dual Daggers";
-		mes "enables you to equip";
-		mes "2 different kinds of Daggers";
-		mes "at the same time.";
-		mes "Of course,";
-		mes "there are other weapons you can equip";
-		mes "aside from daggers,";
-		next;
-		mes "[La Conte]";
-		mes "but they'll probably";
-		mes "be lacking in attack speed.";
-		mes "So I suggest daggers.";
-		mes "Also, without a dagger";
-		mes "in your right hand,";
-		mes " you won't be able to use";
-		mes "the ^663399Double Attack^000000 skill.";
-		next;
-		mes "[La Conte]";
-		mes "So with Dual Daggers,";
-		mes "you would have a double attack";
-		mes "with the right hand dagger,";
-		mes " and a single attack with your left hand weapon.";
-		next;
-		mes "[La Conte]";
-		mes "So that's three strikes";
-		mes "in one blow!";
-		mes "You can't argue";
-		mes "against that kind of damage!";
-		close;
-	case 3:
-		mes "[La Conte]";
-		mes "Hopefully";
-		mes "you will make good use of";
-		mes "the weapons at your disposal.";
-		mes "Remember";
-		mes "the importance of";
-		mes "strategy and";
-		mes "planning your attacks.";
-		close;
-	}
-}
-
-// Other NPCs
+// Morocc NPCs - Continuação
 //============================================================
-//Bartender
-/*
-morocc_in,166,76,3	script	Bartender#02	46,{
-	mes "[Bartender]";
-	mes "What are you going to order?";
+morocc,156,98,1	script	Kafra Employee#morocc	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
 	next;
-	switch(select("Tropical Sograt:Vermilion on the Beach:Nothing.")) {
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
 	case 1:
-		if (Zeny >= 1000 ) {
-			set Zeny, Zeny-1000;
-			getitem 12112,1;
-			mes "[Bartender]";
-			mes "Here you go.";
-			mes "Fruits are major ingredients,";
-			mes "but don't drink too much.";
-			close;
-		}
+		callfunc "F_KafraTeleport";
 		break;
 	case 2:
-		if (Zeny >= 1000 ) {
-			set Zeny, Zeny-1000;
-			getitem 12113,1;
-			mes "[Bartender]";
-			mes "Here you go.";
-			mes "but don't drink too much.";
-			close;
-		}
+		callfunc "F_KafraStorage";
 		break;
 	case 3:
-		mes "[Bartender]";
-		mes "Hmm...";
+		callfunc "F_KafraGuild";
+		break;
+	case 4:
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
 		close;
 	}
-	mes "[Bartender]";
-	mes "Are you asking me to give it for free?";
-	mes "You are one crazy person.";
-	mes "Don't even think about drinking if you don't have 1,000 zeny.";
-	close;
+	end;
 }
-*/
 
-// Assassin Guild Guards
-//===================================================
-moc_fild16,195,281,4	script	Assassin Guardian#1::SinGuard	707,{
-	mes "[Assassin Guardian]";
-	if(BaseJob == Job_Assassin) {
-		mes "Welcome.";
-		close;
-	}
-	set .@temp, rand(1,4);
-	if(.@temp == 1) mes "........";
-	if(.@temp == 2) mes "Hmmm..........";
-	if(.@temp == 3) mes "Hmmm... you shouldn't be here.....";
-	if(.@temp == 4) mes "You're trespassing on forbidden grounds.......";
+morocc,158,96,1	script	Kafra Employee#morocc2	112,duplicate(Kafra Employee#morocc)
+
+morocc,164,102,1	script	Weapon Dealer#morocc	810,{
+	mes "[Comerciante de Armas]";
+	mes "Procurando armas no deserto?";
+	next;
+	mes "[Comerciante de Armas]";
+	mes "Tenho as melhores armas para enfrentar o calor!";
+	callshop "Weapon Shop#morocc",1;
 	close;
 }
 
-moc_fild16,204,281,4	duplicate(SinGuard)	Assassin Guardian#2	707
-moc_fild16,207,281,4	duplicate(SinGuard)	Assassin Guardian#3	707
-moc_fild16,216,281,4	duplicate(SinGuard)	Assassin Guardian#4	707
-moc_fild16,200,231,4	duplicate(SinGuard)	Assassin Guardian#5	707
-moc_fild16,211,231,4	duplicate(SinGuard)	Assassin Guardian#6	707
-moc_fild16,200,257,4	duplicate(SinGuard)	Assassin Guardian#7	707
-moc_fild16,211,257,4	duplicate(SinGuard)	Assassin Guardian#8	707
+morocc,160,100,1	script	Armor Dealer#morocc	811,{
+	mes "[Comerciante de Armaduras]";
+	mes "Precisa de proteção contra o calor?";
+	next;
+	mes "[Comerciante de Armaduras]";
+	mes "As melhores armaduras para sua defesa!";
+	callshop "Armor Shop#morocc",1;
+	close;
+}
 
+morocc,156,104,1	script	Item Shop#morocc	812,{
+	mes "[Comerciante de Itens]";
+	mes "Itens, poções e muito mais!";
+	next;
+	callshop "Item Shop#morocc",1;
+	close;
+}
+
+morocc,148,94,1	script	Tool Dealer#morocc	813,{
+	mes "[Comerciante de Ferramentas]";
+	mes "Precisa de ferramentas pro deserto?";
+	next;
+	mes "[Comerciante de Ferramentas]";
+	mes "Tenho tudo que você precisa para sobreviver!";
+	callshop "Tool Shop#morocc",1;
+	close;
+}
+
+morocc,150,92,1	script	Inn#morocc	831,{
+	mes "[Hospedaria]";
+	mes "Cansado de caminhar no deserto?";
+	next;
+	mes "[Hospedaria]";
+	mes "Descanse aqui e recupere suas energias!";
+	next;
+	mes "[Hospedaria]";
+	mes "Custa apenas 100 Zeny por noite.";
+	switch(select("Dormir:Cancelar")) {
+	case 1:
+		if (Zeny < 100) {
+			mes "[Hospedaria]";
+			mes "Você não tem Zeny suficiente!";
+			close;
+		}
+		Zeny -= 100;
+		percentheal 100,100;
+		mes "[Hospedaria]";
+		mes "Boa noite! Descanse bem.";
+		special2 EF_SLEEP;
+		close2;
+		break;
+	case 2:
+		mes "[Hospedaria]";
+		mes "Volte quando precisar descansar!";
+		close;
+	}
+	end;
+}
+
+morocc,144,100,1	script	Bar#morocc	90,{
+	mes "[Barman]";
+	mes "Quer algo pra beber no calor?";
+	next;
+	mes "[Barman]";
+	mes "Temos as bebidas mais geladas de Rune-Midgarts!";
+	callshop "Bar#morocc",1;
+	close;
+}
+
+morocc,142,108,1	script	Refiner#morocc	109,{
+	mes "[Refinador]";
+	mes "Posso refinar seus equipamentos!";
+	next;
+	mes "[Refinador]";
+	mes "Lembre-se: refinamento pode falhar e destruir o item.";
+	next;
+	switch(select("Refinar arma:Refinar armadura:Refinar acessório:Cancelar")) {
+	case 1:
+		callfunc "F_RefineWeapon";
+		break;
+	case 2:
+		callfunc "F_RefineArmor";
+		break;
+	case 3:
+		callfunc "F_RefineAccessory";
+		break;
+	case 4:
+		mes "[Refinador]";
+		mes "Volte quando quiser refinar!";
+		close;
+	}
+	end;
+}
+
+morocc,140,106,1	script	Stylist#morocc	108,{
+	mes "[Estilista]";
+	mes "Quer mudar o visual no deserto?";
+	next;
+	mes "[Estilista]";
+	mes "Posso mudar seu cabelo, cor do cabelo e cor da roupa!";
+	next;
+	switch(select("Cortar cabelo:Mudar cor do cabelo:Mudar cor da roupa:Cancelar")) {
+	case 1:
+		callfunc "F_StylistHair";
+		break;
+	case 2:
+		callfunc "F_StylistHairColor";
+		break;
+	case 3:
+		callfunc "F_StylistClothColor";
+		break;
+	case 4:
+		mes "[Estilista]";
+		mes "Volte quando quiser mudar o visual!";
+		close;
+	}
+	end;
+}
+
+// Lojas de Morocc
+//============================================================
+shop	Item Shop#morocc	-1,501:1000,502:500,503:500,504:300,505:300,506:300,545:1000,546:1000
+shop	Weapon Shop#morocc	-1,1101:5000,1102:5000,1103:5000,1104:5000,1105:5000,1106:5000,1107:5000,1108:5000,1109:5000,1110:5000,1111:5000,1112:5000,1113:5000,1114:5000,1115:5000,1116:5000,1116:5000,1117:5000,1118:5000,1119:5000,1120:5000,1121:5000,1122:5000,1123:5000,1124:5000,1125:5000,1126:5000,1127:5000,1128:5000,1129:5000,1130:5000,1131:5000,1132:5000,1133:5000,1134:5000,1135:5000,1136:5000,1137:5000,1138:5000,1139:5000,1139:5000,1140:5000,1141:5000,1142:5000,1143:5000,1144:5000,1145:5000,1146:5000,1147:5000,1148:5000,1149:5000,1150:5000,1151:5000,1152:5000,1153:5000,1154:5000,1155:5000,1156:5000,1157:5000,1157:5000,1158:5000,1159:5000,1160:5000,1161:5000,1162:5000,1163:5000,1164:5000,1165:5000,1166:5000,1167:5000,1168:5000,1169:5000,1170:5000,1171:5000,1172:5000,1173:5000,1174:5000,1175:5000,1176:5000,1177:5000,1178:5000,1179:5000,1179:5000,1180:5000,1181:5000,1182:5000,1183:5000,1184:5000,1185:5000,1186:5000,1187:5000,1188:5000,1189:5000,1190:5000,1191:5000,1192:5000,1193:5000,1194:5000,1195:5000,1196:5000,1197:5000,1198:5000,1199:5000,1200:5000,1201:5000,1202:5000,1203:5000,1204:5000,1205:5000,1205:5000,1206:5000,1207:5000,1208:5000,1209:5000,1210:5000,1211:5000,1212:5000,1213:5000,1214:5000,1215:5000,1216:5000,1217:5000,1218:5000,1219:5000,1220:5000,1221:5000,1222:5000,1223:5000,1224:5000,1225:5000,1226:5000,1227:5000,1228:5000,1229:5000,1230:5000,1231:5000,1232:5000,1233:5000,1234:5000,1235:5000,1236:5000,1237:5000,1238:5000,1239:5000,1240:5000,1241:5000,1242:5000,1243:5000,1244:5000,1245:5000,1245:5000,1246:5000,1247:5000,1248:5000,1249:5000,1250:5000,1251:5000,1252:5000,1253:5000,1254:5000,1255:5000,1256:5000,1257:5000,1258:5000,1259:5000,1260:5000,1261:5000,1262:5000,1263:5000,1264:5000,1265:5000,1266:5000,1267:5000,1267:5000,1268:5000,1269:5000,1270:5000,1271:5000,1272:5000,1273:5000,1274:5000,1275:5000,1276:5000,1277:5000,1278:5000,1279:5000,1280:5000,1281:5000,1282:5000,1283:5000,1284:5000,1285:5000,1286:5000,1287:5000,1288:5000,1289:5000,1290:5000,1291:5000,1292:5000,1293:5000,1294:5000,1295:5000,1296:5000,1297:5000,1298:5000,1299:5000,1300:5000
+shop	Armor Shop#morocc	-1,2101:5000,2102:5000,2103:5000,2104:5000,2105:5000,2106:5000,2107:5000,2108:5000,2109:5000,2110:5000,2111:5000,2112:5000,2113:5000,2114:5000,2115:5000,2116:5000,2117:5000,2118:5000,2119:5000,2120:5000,2121:5000,2122:5000,2123:5000,2123:5000,2124:5000,2125:5000,2126:5000,2127:5000,2128:5000,2129:5000,2130:5000,2131:5000,2132:5000,2133:5000,2134:5000,2134:5000,2135:5000,2136:5000,2137:5000,2138:5000,2139:5000,2140:5000,2141:5000,2142:5000,2143:5000,2144:5000,2145:5000,2146:5000,2147:5000,2148:5000,2149:5000,2150:5000,2151:5000,2152:5000,2153:5000,2154:5000,2155:5000,2156:5000,2157:5000,2158:5000,2159:5000,2160:5000,2161:5000,2162:5000,2163:5000,1645:5000,1646:5000,1647:5000,1648:5000,1649:5000,1650:5000,1651:5000,1652:5000,1653:5000,1654:5000,1655:5000,1656:5000,1657:5000,1658:5000,1659:5000,1660:5000,1661:5000,1662:5000,1663:5000,1664:5000,1665:5000,1666:5000,1666:5000,1667:5000,1668:5000,1669:5000,1670:5000,1671:5000,1672:5000,1673:5000,1674:5000,1675:5000,1676:5000,1677:5000,1678:5000,1679:5000,1680:5000,1681:5000,1682:5000,1683:5000,1684:5000,1685:5000,1686:5000,1687:5000,1688:5000,1689:5000,1690:5000,1691:5000,1692:5000,1693:5000,1694:5000,1695:5000,1696:5000,1697:5000,1698:5000,1699:5000,1700:5000,1701:5000,1702:5000,1703:5000,1704:5000,1705:5000,1706:5000,1707:5000,1708:5000,1709:5000,1710:5000,1711:5000,1712:5000,1713:5000,1714:5000,1715:5000,1716:5000,1717:5000,1718:5000,1719:5000,1719:5000,1720:5000,1721:5000,1722:5000,1723:5000,1724:5000,1725:5000,1726:5000,1727:5000,1728:5000,1729:5000,1730:5000,1731:5000,1732:5000,1733:5000,1734:5000,1735:5000,1736:5000,1737:5000,1738:5000,1739:5000,1740:5000,1741:5000,1742:5000,1743:5000,1744:5000,1745:5000,1746:5000,1747:5000,1748:5000,1749:5000,1750:5000,1751:5000,1752:5000,1753:5000,1754:5000,1755:5000,1756:5000,1757:5000,1758:5000,1759:5000,1760:5000,1761:5000,1762:5000,1763:5000,1764:5000,1765:5000,1766:5000,1767:5000,1768:5000,1769:5000,1770:5000,1771:5000,1772:5000,1773:5000,1774:5000,1775:5000,1776:5000,1777:5000,1778:5000,1779:5000,1780:5000,1781:5000,1782:5000,1783:5000,1784:5000,1785:5000,1786:5000,1787:5000,1788:5000,1789:5000,1790:5000,1791:5000,1792:5000,1793:5000,1794:5000,1795:5000,1796:5000,1797:5000,1798:5000,1799:5000,1800:5000
+shop	Tool Shop#morocc	-1,999:50,713:300,714:300,715:300,716:300,717:300,718:300,719:300,720:300,721:300,722:300,723:300,724:300,725:300,726:300,727:300,728:300,729:300,730:300,731:300,732:300,733:300,734:300,735:300,736:300,737:300,738:300,739:300,740:300,741:300,742:300,743:300,744:300,745:300,746:300,747:300,748:300,749:300,750:300,751:300,752:300,753:300,754:300,755:300,756:300,757:300,758:300,759:300,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,786:300,787:300,788:300,789:300,790:300,791:300,792:300,793:300,794:300,795:300,796:300,797:300,798:300,799:300,800:300,801:300,802:300,803:300,804:300,805:300,806:300,807:300,808:300,809:300,810:300,811:300,812:300,813:300,814:300,815:300,816:300,817:300,818:300,818:300,819:300,820:300,821:300,822:300,823:300,824:300,825:300,826:300,827:300,828:300,829:300,830:300,831:300,832:300,833:300,834:300,835:300,836:300,837:300,838:300,839:300,840:300,841:300,842:300,843:300,844:300,845:300,846:300,847:300,848:300,849:300,850:300,851:300,852:300,853:300,854:300,855:300,856:300,857:300,858:300,859:300,860:300,861:300,862:300,863:300,864:300,865:300,866:300,867:300,868:300,869:300,870:300,871:300,872:300,873:300,874:300,875:300,876:300,877:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,910:300,911:300,912:300,913:300,914:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,924:300,925:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,935:300,936:300,937:300,938:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,854:300,855:300,856:300,857:300,858:300,859:300,860:300,861:300,862:300,863:300,864:300,865:300,866:300,867:300,868:300,868:300,869:300,870:300,871:300,872:300,873:300,874:300,875:300,876:300,877:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300
+shop	Bar#morocc	-1,506:500,512:500,513:500,515:500,516:500,517:500,518:500,519:500,520:500,521:500,522:500,523:500,524:500,525:500,525:500,526:500,527:500,528:500,529:500,529:500,530:500,531:500,532:500,533:500,534:500,534:500,535:500,536:500,537:500,538:500,539:500,540:500,541:500,542:500,543:500,544:500,545:500,546:500,547:500,548:500,549:500,550:500,551:500,552:500,553:500,554:500,555:500,556:500,557:500,558:500,559:500,560:500,561:500,562:500,563:500,564:500,564:500,565:500,566:500,567:500,568:500,569:500,570:500,571:500,572:500,573:500,574:500,575:500,576:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,639:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,556:500,557:500,558:500,559:500,560:500,561:500,562:500,563:500,564:500,565:500,566:500,566:500,567:500,568:500,569:500,570:500,571:500,572:500,573:500,574:500,575:500,576:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,639:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,757:500,758:500,759:500,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,910:300,911:300,911:300,912:300,913:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,925:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,935:300,936:300,937:300,938:300,939:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300

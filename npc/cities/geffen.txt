@@ -1,1428 +1,216 @@
-//===== rAthena Script =======================================
-//= Geffen Town
-//===== By: ==================================================
-//= Everybody mentioned in the comments
-//===== Current Version: =====================================
-//= 2.0
-//===== Compatible With: =====================================
-//= rAthena Project
+//===== BAthena Script =======================================
+//= Geffen City
 //===== Description: =========================================
-//= [Official Conversion]
-//= Geffen Town NPCs
-//===== Additional Comments: =================================
-//= Fully working
-//= 1.1 Spell Checked [massdriller]
-//= 1.2 Fixed more typos [Nexon]
-//= 1.3 added a Level 4 weapon quest related NPC [MasterOfMuppets]
-//= 1.4 Removed Duplicates [Silent]
-//= 1.5 Fixed some typos and coordinates [Musashiden]
-//= 1.5a Fixed a small typo [Evera]
-//= 1.6 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
-//= 1.6a Small bug fix. (end -> next) care of Lesbian. [L0ne_W0lf]
-//= 1.7 Fixed bad NPC header data to comply with rev. 11603. [L0ne_W0lf]
-//= 1.8 Fixed character's name and swapped gender dialogues [Lupus]
-//= 1.9 Replaced effect numerics with constants. [Samuray22]
-//= 2.0 Bug fixes (bugreport:7928) [DeadlySilence]
+//= NPCs in Geffen (Tradução PT-BR estilo bRO)
+//===== Changelogs: ==========================================
+//= 3.0 Tradução PT-BR estilo bRO [BAthena Team]
 //============================================================
 
-geffen,59,143,0	script	Meera	91,{
-	mes "[Meera]";
-	mes "Welcome to Geffen,";
-	mes "the City of Magic!";
+// Geffen
+//============================================================
+geffen,120,82,5	script	Soldier - Geffen#01::GefSoldier	707,3,3,{
+	mes "[Soldado de Geffen]";
+	mes "Ei, você! Pare aí.";
 	next;
-	mes "[Meera]";
-	mes "I don't know much about magic, but do you know what tastes magical? ^CC6600Honey^000000!";
-	next;
-	mes "[Meera]";
-	mes "It's soooo sweet and delicious. I'm not sure if it's an aphrodisiac, but I know for a fact that it will relieve you of fatigue and help you recover from wounds!";
-	next;
-	mes "[Meera]";
-	mes "Hornets living in the grasslands spend their lives gathering nectar at the Queen Bee's command. Honey is made from the nectar they gather.";
-	next;
-	mes "[Meera]";
-	mes "But that's not all. There's a special kind of honey that's made for only Queen Bees to eat:";
-	mes "^CC6600Royal Jelly^000000!";
-	next;
-	mes "[Meera]";
-	mes "Nothing can compare to the luscious flavor of Royal Jelly. And I think it's even better for you than ordinary Honey!";
+	mes "[Soldado de Geffen]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
 	close;
-}
-
-geffen,156,190,0	script	Orwalk	82,{
-	mes "[Orwalk]";
-	mes "...Interesting.";
-	mes "Most intriguing.";
-	mes "Oh! Let me tell you";
-	mes "this marvelous story~";
-	next;
-	mes "[Orwalk]";
-	mes "While I was researching magic, I discovered this mysterious scroll. It describes this tree named Yggdrasil.";
-	next;
-	mes "[Orwalk]";
-	mes "The leaves, seeds and fruit of Yggdrasil link every living thing in this world. According to this scroll, Yggdrasil is also involved in the creation of the world.";
-	next;
-	mes "[Orwalk]";
-	mes "Speaking of which, I've also heard of a rumor about a miraculous tree in some land near Comodo. They must be connected, I'm sure of it!";
-	close;
-}
-
-geffen_in,164,109,0	script	Wizard Stanza	64,{
-	mes "[Stanza]";
-	mes "I sense the presence of a mighty spirit. Can it be you...?";
-	next;
-	mes "[Stanza]";
-	if (BaseJob == Job_Mage)
-		mes "It seems that you are trained in the mystic arts. Magic... Its power is governed by the law of cause and effect.";
-	else if (BaseJob == Job_Acolyte) {
-		mes "Ah...";
-		mes "I see that you wield holy power in one way or another. I suppose Holy power may be considered one form of mystical energy.";
-	}
-	else if (Class == Job_Novice)
-		mes "Although you may not be able to use magic or any other kind of powerful skills for now, this knowledge may be helpful in the future, young Novice...";
-	else
-		mes "Although you are not formally trained in the use of magic, you use skills which draw upon otherworldly energies, whether you know it or not...";
-	next;
-	mes "[Stanza]";
-	mes "If you use mystic energy for the purpose of harming others, or to defy the rules set by Mother Nature, that power will naturally be turned against you. Remember, you reap what you sow.";
-	next;
-	mes "[Stanza]";
-	mes "But there is an item that can protect the caster from ill consequence, allowing the safe use of certain magics. These are the shining, mystical stones known as Gemstones.";
-	next;
-	mes "[Stanza]";
-	mes "Gemstone...";
-	mes "If you wish to use your powers to the fullest, remember this item.";
-	close;
-}
-
-geffen,147,26,0	script	Ralphie	97,{
-	mes "[Ralphie]";
-	mes "Somewhere in this world, there is a rare Staff which can transform psychic energy into physical force, endowing its owner with ^990000destructive power^000000...";
-	next;
-	mes "[Ralphie]";
-	mes "With that, anyone could be as strong as Hercules... Even a weakling like me! Hahahahahah,";
-	mes "I must have it!";
-	next;
-	emotion ET_SURPRISE;
-	mes "[Ralphie]";
-	mes "...Good Heavens!";
-	mes "Since when were";
-	mes "you listening?";
-	next;
-	mes "[Ralphie]";
-	mes "Did you happen";
-	mes "to hear any of that?";
-	mes "Muhwaha... ha. Ha.";
-	next;
-	mes "[Ralphie]";
-	mes "Well...";
-	mes "I didn't say anything. But if";
-	mes "I did, forget all about it,";
-	mes "whatever it was~";
-	next;
-	mes "[Ralphie]";
-	mes "...Boy, this is awkward.";
-	close;
-}
-
-geffen,111,48,0	script	Stacey	101,{
-	if (getequipid(EQI_HEAD_TOP) == 2299) {
-		mes "[Stacey]";
-		mes "Oh...!";
-		mes "Is that an Orc Helm you're wearing?! That's so cool! Wow...";
-		next;
-		mes "[Stacey]";
-		if (Sex == SEX_MALE) {
-			mes "You look so...";
-			mes "Rugged and manly~";
-		}
-		else {
-			mes "Oooh~!";
-			mes "I'm so jealous!";
-		}
-		close;
-	}
-	else if (getequipid(EQI_HEAD_TOP) == 5094) {
-		mes "[Stacey]";
-		mes "Oh...";
-		mes "Wow...";
-		next;
-		mes "[Stacey]";
-		mes "That's...";
-		mes "That's a Helmet";
-		mes "of Orc Hero!";
-		next;
-		mes "[Stacey]";
-		if (Sex == SEX_MALE) {
-			mes "It's...";
-			mes "It's like you're surrounded by this incredibly masculine aura! Oooh~! You must be irresistible to all the girls!";
-			next;
-			emotion ET_THROB;
-			mes "[Stacey]";
-			mes "And I'm no exception.";
-		}
-		else {
-			mes "Goodness, you must be so strong!";
-			mes "But I thought only members of the Orc Tribe could wear those?";
-		}
-		close;
-	}
-	else {
-		mes "[Stacey]";
-		mes "Hello~!";
-		mes "Oh, aren't you";
-		mes "an adventurer?";
-		next;
-		mes "[Stacey]";
-		mes "Have you ever seen any Orcs from the Demi-Human tribe? If you go down southward from here, I think you can find Orcs in the deep forest.";
-		next;
-		mes "[Stacey]";
-		mes "I hear that Orcs have their own culture and language, supposedly just like us humans. Does that mean Orcs go on dates...?";
-		next;
-		mes "[Stacey]";
-		mes "You know, where they tenderly whisper sweet nothings and then... Oh! I really want to know!";
-		close;
-	}
-}
-
-geffen_in,34,170,0	script	Theodore	47,{
-	mes "[Theodore]";
-	mes "Hello!";
-	mes "Isn't it a";
-	mes "wonderful";
-	mes "day today?";
-	next;
-	mes "[Theodore]";
-	mes "Well, I wouldn't know. I've been studying too hard to become a Mage. I've been staying up all night, agonizing over anything that's magical.";
-	next;
-	mes "[Theodore]";
-	mes "*Sigh...*";
-	mes "I especially worry about all the drawbacks to using magic.";
-	next;
-	mes "[Theodore]";
-	mes "Oh darn! It was really annoying when a long-ranged enemy found me the last time I went exploring. That crummy monster disrupted the casting of all my spells! I didn't hit it at all!";
-	next;
-	mes "[Theodore]";
-	mes "After that, I realized I needed some sort of weapon to counter long-ranged attacks from enemies. Something that can attack from a distance...";
-	next;
-	mes "[Theodore]";
-	mes "Some sort of...";
-	mes "Sharp, piercing";
-	mes "projectile launcher, preferably made out of wood.";
-	next;
-	mes "[Theodore]";
-	mes "But where could";
-	mes "I find something";
-	mes "like that?!";
-	close;
-}
-
-geffen,146,148,4	script	Suspicious Guy	99,6,6,{
-	end;
 
 OnTouch_:
-	mes "[?]";
-	mes "^333333*Psssst!*";
-	mes "H-Hey you!";
-	mes "You wanna get your hands on some great stuff? Come on over!^000000";
+	mes "[Soldado de Geffen]";
+	mes "Ei, você! Pare aí.";
 	next;
-	mes "[Suspicious Guy]";
-	if (Sex == SEX_MALE)
-		mes "Hey there tough guy. You look smart enough to recognize a bargain when it's right in front of your eyes.";
-	else
-		mes "Well, well, well. Aren't you a pretty girl. Today just happens to be your lucky day!";
+	mes "[Soldado de Geffen]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
+	close;
+}
+
+geffen,120,84,5	script	Soldier - Geffen#02::GefSoldier	707,3,3,{
+	mes "[Soldado de Geffen]";
+	mes "Ei, você! Pare aí.";
 	next;
-	mes "[Suspicious Guy]";
-	mes "So just tell me what you want, and I'll cut you a deal from amongst my valuable, yet affordable, wares.";
+	mes "[Soldado de Geffen]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
+	close;
+
+OnTouch_:
+	mes "[Soldado de Geffen]";
+	mes "Ei, você! Pare aí.";
 	next;
-	switch(select("Gimme some potion so I can recover HP.:Um, you got a Knife?:Don't you have a good Manteau?:Don't you have something besides this?")) {
+	mes "[Soldado de Geffen]";
+	mes "Esta é uma área restrita. Você não pode ir além!";
+	close;
+}
+
+// Geffen NPCs
+//============================================================
+geffen,118,68,1	script	Kafra Employee#geffen	112,{
+	mes "[Funcionária da Kafra]";
+	mes "Bem-vinda ao Serviço Kafra!";
+	next;
+	switch(select("Teletransporte:Armazenamento:Guilda:Cancelar")) {
 	case 1:
-		mes "[Suspicious Guy]";
-		mes "Ah, you into Potions, eh?";
-		mes "Yeah, I got the stuff!";
-		next;
-		mes "[Suspicious Guy]";
-		mes "Here it is! High quality Red Potion! It starts working right away once you take it. Once it hits your lips, you can't stop. This stuff is that good.";
-		next;
-		mes "[Suspicious Guy]";
-		mes "C'mon dude. This is the latest Red Potion. I got it from a close friend of a friend, you know, a real dependable source, and it's real cheap too. You can't pass this up!";
-		next;
-		select("Uh, can I buy White Potions instead?");
-		mes "[Suspicious Guy]";
-		mes "White Potions? Oh, those don't exist. But, er, if someone's selling that kind of stuff, bring it to me so I can, um, test the difference. But yeah, I got the real stuff.";
-		next;
-		mes "[Suspicious Guy]";
-		mes "You can heal all your wounds by drinking Red Potions! And I'll sell you one for just ^FF3333500 zeny^000000!";
-		next;
-		mes "[Suspicious Guy]";
-		mes "Now, how cheap is that?! Since they're in such high demand, I can only sell you 100 of";
-		mes "them at a time.";
-		next;
-		while(1) {
-			input .@input;
-			if (.@input == 0) {
-				mes "[Suspicious Guy]";
-				if (Sex == SEX_MALE)
-					mes "Ah duuuuuude~ You're breakin' my heart! I mean, at these prices, I'm practically performing charity!";
-				else
-					mes "W-waaaait! You didn't let me tell you the part about how Red Potions help you lose and gain weight in all the right places! Waaaaait!";
-				close;
-			}
-			else if (.@input > 100) {
-				mes "[Suspicious Guy]";
-				mes "Whoa...";
-				mes "I can't let you buy that many. I mean, it's not like, you know, there's a trace impurity in these Potions or anything like that...";
-				next;
-			}
-			else
-				break;
-		}
-		set .@Red_potion_hap,.@input * 500;
-		if (Zeny < .@Red_potion_hap) {
-			mes "[Suspicious Guy]";
-			mes "Oh maaan~";
-			mes "Are you";
-			mes "short on dough?";
-			mes "That's no good.";
-			next;
-			mes "[Suspicious Guy]";
-			mes "^333333Now I gotta find some other sucker to dump this junk on!^000000 *Ahem* I mean, come again!";
-			close;
-		}
-		set Zeny, Zeny-.@Red_potion_hap;
-		getitem 501,.@input; //Red_Potion
+		callfunc "F_KafraTeleport";
 		break;
 	case 2:
-		mes "[Suspicious Guy]";
-		if (Sex == SEX_MALE) {
-			mes "What would a strong guy like you want a knife for? Those will just break under the force of your incredibly powerful swings!";
-			next;
-			mes "[Suspicious Guy]";
-			mes "Now...";
-			mes "What you really";
-			mes "need is a ^FF3333manly Dagger^000000.";
-		}
-		else {
-			mes "A nice lady like you? Come on now, kitchen knives are for old naggy wives and the hired help.";
-			next;
-			mes "[Suspicious Guy]";
-			mes "Now...";
-			mes "What you really";
-			mes "need is a fine, exquisite";
-			mes "^FF3333French Dagger^000000 to match your beauty and elegance.";
-		}
-		next;
-		mes "[Suspicious Guy]";
-		mes "I call it...";
-		mes "The ^FF3333Main Gauche^000000! I invented it myself. And I'm only selling it for 9,400 zeny!";
-		next;
-		select("Aren't you going to give me a sheath too?");
-		mes "[Suspicious Guy]";
-		mes "A sheath?";
-		mes "Whoa, that's almost asking too much! Alright, alright...";
-		next;
-		mes "[Suspicious Guy]";
-		mes "Since I like you so much, I'm giving you a free sheath with your purchase! Now how's that";
-		mes "for a bargain?";
-		next;
-		mes "[Suspicious Guy]";
-		mes "There's no way you can pass this up! Now, how many do you want?";
-		next;
-		while(1) {
-			input .@input;
-			if (.@input == 0) {
-				mes "[Suspicious Guy]";
-				mes "Man, how many chances of a lifetime have you passed up? Man, I hope you win the lottery...";
-				mes "You'd probably";
-				mes "pass that up too.";
-				close;
-
-			}
-			else if (.@input > 100) {
-				mes "[Suspicious Guy]";
-				mes "Whoa!";
-				mes "I can't sell that many Daggers! That'll attract the Prontera Chiv--I mean, um, I was gonna donate some Daggers to... Hungry children?";
-				next;
-			}
-			else
-				break;
-		}
-		set .@Main_gauche_hap,.@input * 9400;
-		if (Zeny < .@Main_gauche_hap) {
-			mes "[Suspicious Guy]";
-			mes "Short on zeny?";
-			mes "When the greatest deal in your life is right before your eyes?! Tragic, truly tragic...";
-			close;
-		}
-		set Zeny, Zeny-.@Main_gauche_hap;
-		getitem 1207,.@input; //Main_Gauche
+		callfunc "F_KafraStorage";
 		break;
 	case 3:
-		mes "[Suspicious Guy]";
-		if (Sex == SEX_MALE)
-			mes "A Manteau? That's old news! You know what's the latest in protective armors?";
-		else
-			mes "Now why would such a beautiful woman wear something out of style? You know what would make you look even better?";
-		next;
-		mes "[Suspicious Guy]";
-		mes "That's right!";
-		mes "A Hood! Wearing one of those is the quickest way to win respect these days!";
-		next;
-		mes "[Suspicious Guy]";
-		mes "If you've got a Hood on, monsters will fear you and run away in terror! And check out this sturdy fabric. I can pull it all I want and it won't tear!";
-		next;
-		select("This hood has no drawstrings...? ");
-		mes "[Suspicious Guy]";
-		mes "Haha! What are you saying? You don't need drawstrings! The space age Rayon and Nylon and Krypton fibers keep the Hood secure on your head!";
-		next;
-		mes "[Suspicious Guy]";
-		mes "Man...";
-		mes "So much technology was invested into this Hood. Can you believe I'm only selling it for 930 zeny?";
-		next;
-		mes "[Suspicious Guy]";
-		mes "Clearly, this is the deal of the century. So how many do you want?";
-		next;
-		while(1) {
-			input .@input;
-			if (.@input == 0) {
-				mes "[Suspicious Guy]";
-				mes "Awww...";
-				mes "It wasn't because of the whole drawstrings thing, was it?";
-				close;
-			}
-			else if (.@input > 100) {
-				mes "[Suspicious Guy]";
-				mes "Whoa~!";
-				mes "I can't sell you that many! What are you trying to do, take advantage of me?";
-				next;
-			}
-			else
-				break;
-		}
-		set .@Hood__hap,.@input * 930;
-		if (Zeny < .@Hood__hap) {
-			mes "[Suspicious Guy]";
-			mes "Oh nuts...";
-			mes "Short on zeny, eh?";
-			close;
-		}
-		set Zeny, Zeny-.@Hood__hap;
-		getitem 2501,.@input; //Hood
+		callfunc "F_KafraGuild";
 		break;
 	case 4:
-		mes "[Suspicious Guy]";
-		mes "Man...";
-		mes "You sure like to ask for the impossible. Well, let me tell you right now. No other Merchant in the world sells the goods only I can offer.";
-		next;
-		mes "[Suspicious Guy]";
-		mes "You just gotta believe me!";
+		mes "[Funcionária da Kafra]";
+		mes "Volte sempre!";
 		close;
 	}
-	mes "[Suspicious Guy]";
-	mes "No need to look anywhere else at all when I clearly have the best items around!";
+	end;
+}
+
+geffen,120,66,1	script	Kafra Employee#geffen2	112,duplicate(Kafra Employee#geffen)
+
+geffen,122,70,1	script	Weapon Dealer#geffen	810,{
+	mes "[Comerciante de Armas]";
+	mes "Procurando armas na cidade dos magos?";
 	next;
-	mes "[Suspicious Guy]";
-	mes "Please come back sometime, and buy more of my stuff. I love a customer who knows what they want! Hehe~";
+	mes "[Comerciante de Armas]";
+	mes "Tenho as melhores armas para sua jornada mágica!";
+	callshop "Weapon Shop#geffen",1;
 	close;
 }
 
-geffen_in,22,125,1	script	Crumpler	52,{
-	mes "[Crumpler]";
-	mes "Ooooh~!";
-	mes "You sure are dressed pretty,";
-	mes "ya fancy schmancy Mage!";
+geffen,120,70,1	script	Armor Dealer#geffen	811,{
+	mes "[Comerciante de Armaduras]";
+	mes "Precisa de proteção mágica?";
 	next;
-	if (Class == Job_Mage) {
-		mes "^3355FFSomeday, you swear to yourself, you will have your bloody revenge on this belligerent drunk for besmirching the proud Mage profession. Someday...^000000";
-		close;
-	}
-	else if (Class == Job_Wizard) {
-		select("Actually, I'm a Wizard.");
-		mes "[Crumpler]";
-		mes "I'm so scared!";
-		mes "A Wizard?! Bwahaha!";
-		next;
-		mes "[Crumpler]";
-		mes "Everyone knows Wizards are all intelligence and no strength! Come on, smart man! Show me how tough you are!";
-		next;
-		switch(select("Meteor Storm!:Lord of Vermilion!:Show Mercy.")) {
-		case 1:
-			mes "[Crumpler]";
-			mes "Huh?";
-			mes "What'd you just say?";
-			next;
-			mes "[Crumpler]";
-			mes "...";
-			next;
-			mes "[Crumpler]";
-			mes "...";
-			mes "......";
-			next;
-			mes "[Crumpler]";
-			mes "Ooooooooh";
-			mes "crraaaap!";
-			emotion ET_SURPRISE;
-			next;
-			mes "[Crumpler]";
-			mes "Help meeeee!";
-			specialeffect EF_METEORSTORM;
-			close;
-		case 2:
-			mes "[Crumpler]";
-			mes "Hahahahaah!";
-			mes "Silly Wizard! Only a monster like Baphomet can handle a big spell like th--";
-			next;
-			mes "[Crumpler]";
-			mes "Oh sweet lord...";
-			mes "You're serious...";
-			next;
-			specialeffect EF_LORD;
-			mes "[Crumpler]";
-			mes "ARRRRRGH~!";
-			mes "IT BUUUURNS!";
-			close;
-		case 3:
-			mes "["+strcharinfo(0)+"]";
-			mes "No...";
-			mes "I can only use";
-			mes "my powers for good.";
-			next;
-			mes "[Crumpler]";
-			mes "Haw haw!";
-			mes "Good...";
-			mes "For nothing!";
+	mes "[Comerciante de Armaduras]";
+	mes "As melhores armaduras para magos!";
+	callshop "Armor Shop#geffen",1;
+	close;
+}
+
+geffen,118,70,1	script	Item Shop#geffen	812,{
+	mes "[Comerciante de Itens]";
+	mes "Itens, poções e ingredientes mágicos!";
+	next;
+	callshop "Item Shop#geffen",1;
+	close;
+}
+
+geffen,116,70,1	script	Tool Dealer#geffen	813,{
+	mes "[Comerciante de Ferramentas]";
+	mes "Precisa de ferramentas mágicas?";
+	next;
+	mes "[Comerciante de Ferramentas]";
+	mes "Tenho tudo para seus feitiços!";
+	callshop "Tool Shop#geffen",1;
+	close;
+}
+
+geffen,114,72,1	script	Inn#geffen	831,{
+	mes "[Hospedaria]";
+	mes "Cansado de estudar magia?";
+	next;
+	mes "[Hospedaria]";
+	mes "Descanse aqui e recupere seu SP!";
+	next;
+	mes "[Hospedaria]";
+	mes "Custa apenas 100 Zeny por noite.";
+	switch(select("Dormir:Cancelar")) {
+	case 1:
+		if (Zeny < 100) {
+			mes "[Hospedaria]";
+			mes "Você não tem Zeny suficiente!";
 			close;
 		}
-	}
-	else if (Class == Job_Sage) {
-		select("Actually, sir, I'm a Sage.");
-		mes "[Crumpler]";
-		mes "A...";
-		mes "Sage?";
-		emotion ET_QUESTION;
-		next;
-		mes "[Crumpler]";
-		mes "I don't know what that is. But I guess it can't be half as bad as a Mage.";
-		next;
-		mes "[Crumpler]";
-		mes "Soooo...";
-		mes "Wanna drink with me?";
+		Zeny -= 100;
+		percentheal 100,100;
+		mes "[Hospedaria]";
+		mes "Boa noite! Descanse bem.";
+		special2 EF_SLEEP;
+		close2;
+		break;
+	case 2:
+		mes "[Hospedaria]";
+		mes "Volte quando precisar descansar!";
 		close;
 	}
-	else {
-		mes "[Crumpler]";
-		mes "Wait a sec...";
-		mes "You're not a Mage!";
-		mes "J-just how drunk am I?!";
-		next;
-		mes "[Crumpler]";
-		mes "Man, I hate Mages with a passion! Always studying and chanting and making taxes high and stuff...";
-		next;
-		mes "[Crumpler]";
-		mes "Taking our jobs, censoring the media, ruining our education system, causing air pollution, starting wars, making rap music...";
-		close;
-	}
+	end;
 }
 
-geffen_in,59,61,1	script	Skyler	61,{
-	mes "[Skyler]";
-	mes "Hello hello.";
-	mes "You're not looking";
-	mes "for Eric, are you?";
+geffen,124,72,1	script	Bar#geffen	90,{
+	mes "[Barman]";
+	mes "Quer uma poção... digo, bebida?";
 	next;
-	if (select("Eric? Who's that?:Yes. Yes, I am.") == 1) {
-		mes "[Skyler]";
-		mes "Oh, I see. He's just some guy in the room to the left of me. He's always working on some sort of project.";
-		next;
-		mes "[Skyler]";
-		mes "Something to do with these magic sort of Ear Muffs. I guess he's been looking for investors to help him finish building whatever he's making.";
-		close;
-	}
-	mes "[Skyler]";
-	mes "Oh, alright. You can find Eric in the room to the left of me. He'll probably be happy to know someone is interested in what he's trying to build.";
-	next;
-	mes "[Skyler]";
-	mes "From what I remember, he seemed really discouraged, thinking he'd never be able to finish his little project.";
-	next;
-	mes "[Skyler]";
-	mes "I'm glad to hear you've come this way to help out that young fellow.";
+	mes "[Barman]";
+	mes "Temos as melhores poções... digo, bebidas de Rune-Midgarts!";
+	callshop "Bar#geffen",1;
 	close;
 }
 
-geffen_in,27,134,5	script	Waitress#elen	91,{
-	mes "[Elenore]";
-	mes "This place...";
-	mes "Certainly has";
-	mes "atmosphere.";
+geffen,122,74,1	script	Refiner#geffen	109,{
+	mes "[Refinador]";
+	mes "Posso refinar seus equipamentos!";
 	next;
-	mes "[Elenore]";
-	mes "We've got some kind of Fortune Teller that's always hanging around in the corner, and a loud, belligerent drunk who's always picking on Mages.";
+	mes "[Refinador]";
+	mes "Lembre-se: refinamento pode falhar e destruir o item.";
 	next;
-	mes "[Elenore]";
-	mes "So...";
-	mes "What can";
-	mes "I do for you?";
-	next;
-	if (select("May I have a drink?:Is there any interesting gossip?") == 1) {
-		mes "[Elenore]";
-		mes "Well...";
-		mes "If you're looking for alcohol, King Tristram III outlawed it a while ago. Now I hear they only serve it in certain places.";
-		next;
-		mes "[Elenore]";
-		mes "Still, people manage to get drunk off the imitation drinks that we serve here. I guess it's all psychological.";
-		next;
-		mes "[Elenore]";
-		mes "I reeeeally want to be able to visit that place where they serve real drinks. I hear it's just like paradise!";
-		close;
-	}
-	switch(rand(1,4)) {
+	switch(select("Refinar arma:Refinar armadura:Refinar acessório:Cancelar")) {
 	case 1:
-		mes "[Elenore]";
-		mes "Gossip...?";
-		mes "Well, I've heard that they're opening a new Airship Service";
-		mes "in Juno!";
-		next;
-		mes "[Elenore]";
-		mes "Or at least, they're planning to. The airship isn't really ready to take off just yet. In the meantime, there's some weird customer representative over there who's offering a teleport service.";
-		next;
-		mes "[Elenore]";
-		mes "It seems like Kafra Corporation may finally have a competitor! Then again, I don't think many girls are as attractive as the Kafra Employees...";
+		callfunc "F_RefineWeapon";
 		break;
 	case 2:
-		mes "[Elenore]";
-		mes "Have you heard?";
-		mes "There are some new fashions floating around the Rune-Midgarts Kingdom!";
-		next;
-		mes "[Elenore]";
-		mes "People have been coming in, wearing some cute new hats. There was this cute Teddy Bear Hat I've never seen before, and a girl came in wearing these black Kitty Ears...";
-		next;
-		mes "[Elenore]";
-		mes "Of course, not every popular style suits my taste. I mean, I saw someone walking around with a Mushroom on their head. And I hear someone has been making hats made out of Fish?";
-		next;
-		mes "[Elenore]";
-		mes "I guess those";
-		mes "kinds of hats are too";
-		mes "artistic for my taste.";
+		callfunc "F_RefineArmor";
 		break;
 	case 3:
-		mes "[Elenore]";
-		mes "Gossip, eh?";
-		next;
-		mes "[Elenore]";
-		mes "Well...";
-		mes "I hear there's this person somewhere in Rune-Midgarts...";
-		next;
-		mes "[Elenore]";
-		if (Sex == SEX_MALE)
-			mes "Tell me, have you ever heard of "+strcharinfo(0)+"? He's supposed to be the suavest hero around!";
-		else
-			mes "Have you ever heard of "+strcharinfo(0)+"? People say she's one of the prettiest girls in all of Rune-Midgarts!";
+		callfunc "F_RefineAccessory";
 		break;
 	case 4:
-		switch(rand(1,2)) {
-		case 1:
-			mes "[Elenore]";
-			mes "Gossip, eh?";
-			mes "W-wait...";
-			next;
-			mes "[Elenore]";
-			mes "Ugh...";
-			mes "Ooooh...";
-			mes "My he-head...";
-			mes "It huuurts...";
-			next;
-			mes "[William's Spirit]";
-			mes "^990000You get the hell away from my daughter, low-life, before I sell your organs for zeny!";
-			mes "You hear me?!^000000";
-			next;
-			mes "[Elenore]";
-			mes "*Cough*";
-			mes "Oh...!";
-			mes "Sorry about that!";
-			mes "I must be coming";
-			mes "down with the flu!";
-			mes "...Or something.";
-			next;
-			mes "^3355FFWeird...";
-			mes "Her voice was";
-			mes "really deep for";
-			mes "a minute there...";
-			break;
-		case 2:
-			mes "[William's Spirit]";
-			mes "^990000Hey you sex crazed bastard!! Stop looking at my daughter like that before I rip out your eyes, and eat them with pasta!^000000";
-			next;
-			mes "["+strcharinfo(0)+"]";
-			if (Sex == SEX_MALE) {
-				mes "Huh...?";
-				mes "C-come again?";
-				next;
-				mes "[Elenore]";
-				mes "Huh...?";
-				mes "Oh, Dad must have possessed me again. It happens to me and my sister all the time.";
-				next;
-				mes "["+strcharinfo(0)+"]";
-				mes "No kidding?";
-				mes "Huh. Total bummer.";
-				next;
-				mes "[Elenore]";
-				mes "Yeah...";
-				mes "Tell me about it.";
-				break;
-			}
-			else {
-				mes "W-waaaaait~";
-				mes "But, But I'm a girl!";
-				next;
-				mes "[William's Spirit]";
-				mes "^990000What part of ^FF0000I will whup you where you stand^000000 ^990000do you not understand?! Now, quit it you pervert!^000000";
-				next;
-				mes "^3355FFWaaah~!";
-				mes "How did she";
-				mes "get all scary?!^000000";
-				break;
-			}
-		}
-	}
-
-	close;
-}
-
-geffen_in,70,67,3	script	Waitress#elise	90,{
-	mes "[Elisa]";
-	mes "Hello there~";
-	mes "Can I help you";
-	mes "with anything?";
-	next;
-	if (select("May I ask for a drink?:Is there any interesting gossip lately?") == 1) {
-		mes "[Elisa]";
-		mes "A...";
-		mes "Drink?";
-		next;
-		mes "[Elisa]";
-		mes "You know that we don't serve alcohol here anymore. We just have all these fake, flavorless drinks that have no effect. Yeah, they're pretty boring...";
-		next;
-		mes "[Elisa]";
-		mes "We pretty much only serve water around here. That, and really bad alcoholic imitation drinks.";
-		next;
-		mes "[Elisa]";
-		mes "It's horrible that King Tristram III outlawed alcohol in the kingdom! It's probably the only bad decision he's made throughout his entire reign!";
+		mes "[Refinador]";
+		mes "Volte quando quiser refinar!";
 		close;
 	}
-	switch(rand(1,4)) {
+	end;
+}
+
+geffen,124,76,1	script	Stylist#geffen	108,{
+	mes "[Estilista]";
+	mes "Quer mudar o visual de mago?";
+	next;
+	mes "[Estilista]";
+	mes "Posso mudar seu cabelo, cor do cabelo e cor da roupa!";
+	next;
+	switch(select("Cortar cabelo:Mudar cor do cabelo:Mudar cor da roupa:Cancelar")) {
 	case 1:
-		mes "[Elisa]";
-		mes "You know";
-		mes "what's so weird?";
-		next;
-		mes "[Elisa]";
-		mes "I went down to the Prontera Sanctuary, and I could have sworn";
-		mes "that a Priest got married to a Priestess!";
-		next;
-		mes "[Elisa]";
-		mes "I really had no idea whether or not Priests could marry, but since King Tristram III was there himself,";
-		mes "I suppose that it's okay!";
+		callfunc "F_StylistHair";
 		break;
 	case 2:
-		mes "[Elisa]";
-		mes "I don't like to stereotype people, but haven't you noticed that Swordsmen and Knights";
-		mes "tend to be, you know...";
-		next;
-		mes "[Elisa]";
-		mes "...INT challenged?";
-		mes "All they seem to know";
-		mes "is smashing things!";
+		callfunc "F_StylistHairColor";
 		break;
 	case 3:
-		mes "[Elisa]";
-		mes "Rumors...?";
-		mes "Hmmmm, well...";
-		next;
-		mes "[Elisa]";
-		mes "You know the name";
-		mes "of our kingdom, right?";
-		mes "The Rune-Midgarts Kingdom?";
-		next;
-		mes "[Elisa]";
-		mes "I hear that it was originally called the Rune-Midgarts Kingdom, after our continent. However, for some reason, the name was changed to 'Rune-Midgarts.'";
-		next;
-		mes "[Elisa]";
-		mes "It was obviously a wise decision, since too many people kept confusing the our continent with our kingdom. Weird, huh?";
+		callfunc "F_StylistClothColor";
 		break;
 	case 4:
-		switch(rand(1,2)) {
-		case 1:
-			mes "[Elisa]";
-			mes "Rumors...?";
-			mes "Hmmmm, well...";
-			next;
-			mes "[Elisa]";
-			mes "That's funny...";
-			mes "I, I can't think of anything. E-everything feels so fuzzy...";
-			next;
-			mes "...";
-			next;
-			mes "...";
-			mes "......";
-			next;
-			mes "[William's Spirit]";
-			mes "^990000Stay away from my daughter, or I'll beat your brains out, punk! Elisa's gonna marry a doctor! Or a lawyer!^000000";
-			next;
-			mes "["+strcharinfo(0)+"]";
-			if (Sex == SEX_MALE) {
-				mes "Y-y-y-yes, sir!";
-				next;
-				mes "^3355FFThat was scary...!";
-				mes "It looks like a father's love endures forever, even in the afterlife.^000000";
-			}
-			else {
-				mes "But...";
-				mes "I'm a girl!";
-				next;
-				mes "[William's Spirit]";
-				mes "^990000WHAT...?!";
-				mes "That's even worse!!^000000";
-				next;
-				mes "^3355FFThat was scary...!";
-				mes "It looks like a father's love endures forever, even in the afterlife.^000000";
-			}
-			break;
-		case 2:
-			mes "[William's Spirit]";
-			mes "^990000How dare you try to pick up on my precious daughter! Do you wish to taste an angry father's fury?!^000000";
-			next;
-			mes "[Elisa]";
-			mes "W-whoa...!";
-			mes "I'm so sorry!";
-			next;
-			mes "[Elisa]";
-			mes "It's just...";
-			mes "The spirit of my father,";
-			mes "God rest his soul, is";
-			mes "a little overprotective!";
-			next;
-			mes "^3355FFYou step away.";
-			mes "Very. Carefully.^000000";
-			break;
-		}
+		mes "[Estilista]";
+		mes "Volte quando quiser mudar o visual!";
+		close;
 	}
+	end;
+}
+
+geffen,116,74,1	script	Tool Dealer#geffen2	813,{
+	mes "[Comerciante de Ferramentas]";
+	mes "Precisa de ferramentas para alquimia?";
+	next;
+	mes "[Comerciante de Ferramentas]";
+	mes "Tenho tudo para suas poções!";
+	callshop "Tool Shop#geffen2",1;
 	close;
 }
 
-geffen_in,79,76,2	script	Merchant Daven	120,{
-	mes "[Merchant Daven]";
-	mes "I remember Geffen";
-	mes "back when it was boring. ";
-	next;
-	mes "[Merchant Daven]";
-	mes "But now there are Mages and Wizards, and a flourishing";
-	mes "economy in this town!";
-	next;
-	switch(select("Mages...?:Economy?:Who are you?")) {
-	case 1:
-		if (BaseJob == Job_Mage) {
-			mes "[Merchant Daven]";
-			mes "Mages are wielders of magic. But you would know more about that topic now, wouldn't you?";
-		}
-		else {
-			mes "[Merchant Daven]";
-			mes "Mages and Wizards are always carrying books and studying magic. That's just the way they are.";
-			next;
-			mes "[Merchant Daven]";
-			mes "There's a Magic School in the NorthWest part of the city for Novices interested in becoming Mages. There, they can learn the basics of magic.";
-			next;
-			mes "[Merchant Daven]";
-			mes "After becoming well experienced in the use of magic, Mages can become qualified to become Wizards.";
-			next;
-			mes "[Merchant Daven]";
-			mes "Wizards have access to more powerful and destructive magic spells than Mages. Mages can apply to become Wizards at the top of Geffen Tower.";
-		}
-		break;
-	case 2:
-		if (Class == Job_Blacksmith) {
-			mes "[Merchant Daven]";
-			mes "The economy...?";
-			mes "Why, that's all thanks to Blacksmiths! But you should know that already, shouldn't you?";
-		}
-		else {
-			mes "[Merchant Daven]";
-			mes "Well, I guess you can thank the Blacksmiths for the economy here in Geffen. Sure, they always dirty, sweaty, smelly and talk kind of rudely...";
-			next;
-			mes "[Merchant Daven]";
-			mes "But they're hard working people. Also, the ores they refine and the weapons they create are high in demand.";
-			next;
-			mes "[Merchant Daven]";
-			mes "Adventurers pay Blacksmiths lots of their hard earned zeny for the high quality weapons that only they can create.";
-		}
-		break;
-	case 3:
-		mes "[Merchant Daven]";
-		mes "Me? I'm the world's most prettiest street merchant. Heh heh~";
-		next;
-		select("...^EE0000Magnum Break^000000!");
-		if (Class == Job_Swordman) {
-			mes "[Merchant Daven]";
-			mes "Whoa, whoa!";
-			mes "It was just a joke!";
-			mes "Forgive me!";
-		}
-		else {
-			mes "[Merchant Daven]";
-			mes "Magnum Break?";
-			mes "But you can't even do that, can you?";
-		}
-		break;
-	}
-	close;
-}
-
-geffen_in,114,73,5	script	Hadenheim	709,{
-	mes "[Hans Hadenheim]";
-	mes "Man, the Midgard continent sure is big! How's it going, youngster?";
-	next;
-	mes "[Hans Hadenheim]";
-	mes "This Geffen sure is strange. But it was worth it to travel here all the way from the Schwarzwald Republic.";
-	next;
-	if (select("Schwarzwald Republic?:So, why are you traveling?") == 1) {
-		mes "[Hans Hadenheim]";
-		mes "You...";
-		mes "Don't know the";
-		mes "Schwarzwald Republic?";
-		next;
-		mes "[Hans Hadenheim]";
-		mes "You know, ally of the Rune-Midgarts Kingdom. Um... Our capital city is Juno?";
-		next;
-		mes "[Hans Hadenheim]";
-		mes "You should really";
-		mes "read up on your";
-		mes "world events!";
-		close;
-	}
-	mes "[Hans Hadenheim]";
-	mes "Oh, you know, for business. It seems there's a lot of good money in foreign commerce.";
-	next;
-	mes "[Hans Hadenheim]";
-	mes "I mean, all these new cities are being discovered by explorers, so import and export trade is really booming!";
-	next;
-	mes "[Hans Handenheim]";
-	if (BaseJob == Job_Merchant)
-		mes "You're in the trading business yourself, right? So of course you'd understand that we're in a Golden Age of trade!";
-	else if (Class == Job_Novice) {
-		mes "I guess...";
-		mes "Those kinds of concepts might be too high brow for a rookie like you.";
-	}
-	else
-		mes "Anyway...";
-	next;
-	mes "[Hans Hadenheim]";
-	mes "Have you been some of these new lands? They're really interesting and you can learn a lot of new things from these foreign cultures.";
-	next;
-	mes "[Hans Hadenheim]";
-	mes "Still, if you want to go sightseeing, I personally recommend that you visit my hometown of Juno. It's quite beautiful, you know.";
-	close;
-}
-
-geffen_in,39,127,2	script	Psychic Advisor	704,{
-	mes "[Psychic Advisor]";
-	mes "Ah...";
-	mes "Don't tell me! You've come to have your fortune told, yes? I know,";
-	mes "I know... I can see the future! So what kind of fortune do you want?";
-	next;
-	switch(select("Life!:Love!:Money!:Grades!:Future!:Fashion!")) {
-	case 1:
-		mes "[Psychic Advisor]";
-		switch(rand(1,5)) {
-		case 1:
-			mes "Life...?";
-			mes "Wow, that's a really broad category. But let me contact some spirits of the spirit world and I'll see what I can do.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Hmmm...";
-			mes "Alright, I got something. Ummmm, you will live to be very, very old. How old you ask?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "^333333*cough!*^000000ty-nine years old. Isn't that good news? That's a ripe old age, and you have plenty of blissful years left to enjoy.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Also, you'll always be successful. You'll successfully win in life and you'll successfully lose in life!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "You might not understand that little nugget of wisdom now, but as you learn more about this crazy, crazy world, it will make more sense.";
-			next;
-			break;
-		case 2:
-			mes "Hmm...";
-			mes "What can I tell you about life? Let me contact the spirit world real quick~";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Alright, I got it!";
-			mes "Your dreams";
-			mes "will come true!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Of course, I'm not sure exactly which dreams will come true, but hopefully the good dreams that you've had will become reality, rather than any of your weird nightmares.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Which dreams exactly? Well, the spirits are awfully reticent today. They're not exactly in the mood to talk. Spirits have lives too, you know. Wait, did that make any sense?";
-			next;
-			break;
-		case 3:
-			mes "I sense that you may be about to make a rash decision that you might regret. I must advise you to slow down and think first.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Although the pressure may be high, remember that any decision made in excitement is usually a bad decision. Take a deep breath and relax.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Even if you're running out of time, it's better to slowly plan things out so that you don't waste any of your efforts, or make costly mistakes.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Remember that calm,";
-			mes "collected patience";
-			mes "is the key to overcoming crisis.";
-			next;
-			break;
-		case 4:
-			mes "Hmmm... I sense that you are experiencing a loss of direction in life. Should you prioritize security or happiness?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "I suggest that you think fully and carefully before deciding what path is best for you. And remember, you can only learn from your mistakes.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "If you plan carefully and perform positive, constructive actions with a good attitude, you can";
-			mes "have it all!";
-			next;
-			break;
-		case 5:
-			mes "Hmm...";
-			mes "I sense that you've had a quarrel with someone close to you. Someone for whom you care for dearly.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "You must take the initiative! Try and resolve this matter without getting too caught up in your emotions.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Try to make amends, swallow your pride and apologize sincerely if you have to. Isn't friendship worth it? I think so.";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Well, I hope I settled any doubts you've had about the future. That is, after all, my job as a professional psychic consultant. Come back anytime~";
-		close;
-	case 2:
-		mes "[Psychic Advisor]";
-		switch(rand(1,4)) {
-		case 1:
-			mes "You want to know your Love fortune? Oh ho~ Then there must be somebody that you like! Come on, you can tell me!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Oh right...";
-			mes "Um, I sense a strong love energy emanating from your soul. It's quite intimidating and pushes away the weak and the spineless.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "So basically, I foresee that you'll only be attracting really strong people soon. You know, like professional athletes, bodybuilders, construction workers, that sort of thing.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "So if this is what you want, congratulations! Fortune smiles upon you with joy this day.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "But if this is the opposite of what you want, well, I'm sorry. Fortune smiles upon you with sarcasm this day. But it's not too late to change destiny!";
-			next;
-			break;
-		case 2:
-			mes "Looooove, eh? ";
-			mes "Let me contact";
-			mes "the spirits for a second.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Ah! An old flame will return! I don't know if they'll fall in love with you again, ask you for money, or if that person's back for revenge...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "But an old flame will definitely resurface in your life. Somehow. So if that's good news, congratulations! But, if that's bad news, then be careful!";
-			next;
-			break;
-		case 3:
-			mes "Um...";
-			if (Sex == SEX_MALE)
-				mes "The girl that you";
-			else
-				mes "The boy that you";
-			mes "are currently seeing";
-			mes "is perfect for you!";
-			next;
-			switch(select("How did you know?:You're so wrong!:I'm single!")) {
-			case 1:
-				mes "[Psychic Advisor]";
-				mes "Well...";
-				mes "We psychics are pretty accurate at this kind of thing. And it's so good to see that you're really happy with your partner!";
-				close;
-			case 2:
-				mes "[Psychic Advisor]";
-				mes "You didn't let me finish my sentence. What I meant to say was...";
-				next;
-				mes "[Psychic Advisor]";
-				if (Sex == SEX_MALE)
-					mes "The girl that you";
-				else
-					mes "The boy that you";
-				mes "are currently seeing is perfect for you if you want to live the rest of your life in utter misery!";
-				next;
-				mes "[Psychic Advisor]";
-				mes "But even if you break up, do it as soon as possible and try to be good friends after the matter.";
-				next;
-				mes "[Psychic Advisor]";
-				mes "It'll make better people out of both of you. But that's just what I think.";
-				close;
-			case 3:
-				mes "[Psychic Advisor]";
-				mes "Oh...";
-				mes "Um, I'm sorry.";
-				mes "Sometimes, I get the future and the present mixed up. You know, since I'm always looking into the future...?";
-				next;
-				mes "[Psychic Advisor]";
-				if (Sex == SEX_MALE) {
-					mes "What I meant to say was";
-					mes "^3355FFyou and the perfect woman will soon fall in love^000000. Yes, that's what I meant!";
-				}
-				else {
-					mes "What I meant to say was";
-					mes "^3355FFyou will soon be swept off your feet by the perfect guy^000000. Yes, that's what I meant!";
-				}
-				close;
-			}
-			break;
-		case 4:
-			mes "Looking for romance, eh? Life can always use a little more excitement.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "That's strange, I foresee a Love Triangle in your future. No, wait! A Love...";
-			mes "Decagon?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "What's the shape with eleven sides? Now, you can't expect me to know that off the top of my head. I'm a psychic, not a mathematician!";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Love is always fun! Even in this bleak world, love surrounds us in its inviting glow. Treasure that person who is special to you, and come back for another reading!";
-		close;
-	case 3:
-		mes "[Psychic Advisor]";
-		switch(rand(1,3)) {
-		case 1:
-			mes "Money? Well, you must be more fortunate in money than I am. After all, I sit here all day and give this service for free!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Well...";
-			mes "Um, the spirits tell me that you might not win the lottery, no matter how many tickets you buy. I'm sorry, but it's true.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "But I just saved you a lifetime's worth of lottery tickets! That could be quite a hefty sum of money!";
-			next;
-			break;
-		case 2:
-			mes "Ah yes. Let me contact the spirit world. They usually have sound financial advice, despite the fact that don't have any sort of economy over there.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "First off, be accountable for your own money and use a budget that works for you. A good rule of thumb? For every ten zeny you earn, put one zeny aside and either save it or invest it for later.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "And whatever you do, don't work as a psychic advisor in Rune-Midgarts. The real cash, apparently, is in discovering new countries. Why didn't I do that?!";
-			next;
-			break;
-		case 3:
-			mes "So you want to know about money, eh? Let me commune with the spirits of the supernatural realm...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Ah yes. They are telling me that it's best to be moderate in all things. Certainly, you must make sure that your expenditures don't exceed your budget.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "However, you should also avoid gambling with your money. By that, I mean you should save and invest carefully. Don't be tempted into risky get-rich-quick schemes!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "On the other hand, get-rich-not-as-quick schemes are okay, so long as you know what you are doing. I'm right, aren't I?";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Well, you need money to live, but having money alone isn't living. Don't forget that there are other important things. And try not to stress out, okay?";
-		close;
-	case 4:
-		mes "[Psychic Advisor]";
-		switch(rand(1,4)) {
-		case 1:
-			mes "Your grades? You're still in school? I'm impressed! Your eyes tell me you are rather mature for your age. Alright, let me contact the spirits...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Hm? All the spirits said was 'Did you study?' Well, I guess I answered your question with yet another question!";
-			next;
-			break;
-		case 2:
-			mes "You're asking me about your grades? That's weird. I mean, they only ask about your report card at school, right?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "An education is really important, but don't be discouraged if your grades aren't as good as you'd like.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Perhaps your style of learning isn't really supported by your school, or maybe you're not that interested in academics. Understandable.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "The spirits tell me that you should experiment with different learning styles, so that you can make sure that you get the grades that you want.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Yeah...";
-			mes "The spirits are";
-			mes "awfully lazy today.";
-			next;
-			break;
-		case 3:
-			mes "^FF0000F MINUS^000000!";
-			mes "Hahahahahahaha~!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Oh, I'm sorry, I just love doing that. Okay, let me ask the spirits for real this time. Hmmmm...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Hmm. The spirits are being awfully rude today. They're saying, 'If you're so worried about your grades, why don't you ask your teacher?'";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Now that I think about it, they do have a point. Why don't you ask your teacher, professor or whatever to see if you have any problems?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "I mean, they're being paid to help you. And well, my service is free. So... Yeah.";
-			next;
-			break;
-		case 4:
-			mes "Oh cool!";
-			mes "I sense that you will soon be receiving straight A's...";
-			mes "In Effort!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Now, I couldn't tell you what your real grades are. You might be destined to get an A in every class or subject, but if I told you that...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "You'd probably get cocky, slack off on studying, fail your classes and cause a time paradox. I mean, I have to actually be in the future to actually see it, you know?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Instead of worrying about time paradoxes, why don't you make your own destiny?";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Well, in any case, concentrating on your studies is tough, but it can be rewarding. I hope you do well in whatever you choose to do~";
-		close;
-	case 5:
-		mes "[Psychic Advisor]";
-		mes "The future? I thought it was implied that any fortune I tell you is about the future in the specific field that you choose.";
-		next;
-		mes "[Psychic Advisor]";
-		mes "I guess you want to know about the future in general. Let me commune with the spirits, and we'll see what they have to say, okay?";
-		next;
-		mes "[Psychic Advisor]";
-		switch(rand(1,4)) {
-		case 1:
-			mes "Hmm...";
-			mes "In the future, Sex, Violence, and Rock and Roll are completely abolished. Mankind experiences an era of complete peace and utter boredom.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "I don't know how far in the future that will occur, but it better not happen soon!";
-			next;
-			break;
-		case 2:
-			mes "In the future, Earth is protected by a single giant robot: Plutonium Overdrive Ignition Negatron G a.k.a POING.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "POING fights off many Kylorian invasions for years, until it is finally defeated by Dr. Hubris' Mechanical Overlord: Nyxltron 47.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Luckily, Doctor Pyeus finishes the Gravitron Oblivion Drive for the Plutonium Overdrive Ignition Negatron G system just in time.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "And so, POING rises again, reborn as the Automatic Hero: GOD-POING. Of course, Nyxltron 47 is destroyed.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "That's probably the most important thing you'll ever learn about the future. Trust me, the rest of it's boring.";
-			next;
-			break;
-		case 3:
-			mes "In the future, believe it or not, the internet will be replaced by a giant brain. I don't know how, but trust me, this brain's huge.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Thanks to the number of internet web journals, this brain becomes peaceful, and decides not to take over the world as it originally planned.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Yes...";
-			mes "This weird brain thing definitely becomes a source for good, a loving benefactor to the human race, so long as people keep writing personal entries on the internet.";
-			next;
-			break;
-		case 4:
-			mes "In the future, they genetically engineer all sorts of plants.";
-			mes "So many kinds! It's crazy I tell you!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Eventually, they create trees that grow celebrity impersonators. Today, it looks like a miracle of science, and a threat to Hollywood starlets.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "However, the people who buy these trees are the same kind who wear those really tacky shirts...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "You know, the kind with a lame sense of humor where it will have the word 'Cat-o-strophic' and there's this little kitten dressed like a mad scientist or something.";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Well...";
-		mes "That's my prediction. Can you really argue with the wisdom of the spirit world?";
-		close;
-	case 6:
-		mes "[Psychic Advisor]";
-		mes "Fashion...?";
-		mes "What does that have to do with matters of the supernatural? Well, um, let me contact the spirits. Ah! Here we go...";
-		next;
-		mes "[Psychic Advisor]";
-		switch(rand(1,5)) {
-		case 1:
-			mes "...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "...";
-			mes "......";
-			next;
-			mes "[Psychic Advisor]";
-			mes "I'm seeing something...";
-			mes "It looks like, a...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "A...";
-			mes "A... Fish?";
-			mes "On someone's head?";
-			next;
-			mes "[Psychic Advisor]";
-			mes "...";
-			mes "It was the most horrible vision!";
-			next;
-			break;
-		case 2:
-			mes "It feels nice to wear expensive headgears! And it's nice to wear fancy clothing too! But remember...";
-			next;
-			mes "[Psychic Advisor]";
-			mes "No matter how much zeny you may put into your wardrobe, you'll look silly unless you match the things you wear.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Now, here's a good example of a mismatched outfit. Imagine some Crusader wearing a Crown, Elven ears and an Iron Cain.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Instead of looking cool, they look sort of like an Evil Keebler Prince. Spooky, huh?";
-			next;
-			break;
-		case 3:
-			mes "I predict...";
-			mes "That Cowboy Hats will be very popular among female";
-			mes "Super Novices";
-			mes "very soon!";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Come on, wouldn't you agree? Cowboy Hats look great on Super Novices!";
-			next;
-			break;
-		case 4:
-			mes "Sometimes, it's a cute idea to follow a theme. Like, if you wear both Angel Wing and Angel Wing Ears at the same time.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Of course, that might be too expensive for most people, but you get the idea.";
-			next;
-			break;
-		case 5:
-			mes "I now predict that the Sombrero will be come very popular when a mass group of Bards form a guild in which the members only wear Sombreros.";
-			next;
-			mes "[Psychic Advisor]";
-			mes "Or was it the Feathered Bonnet that's supposed to skyrocket in popularity? Both of those hats are just sooo stylish, especially on Bards...";
-			next;
-		}
-		mes "[Psychic Advisor]";
-		mes "Well...";
-		mes "We psychic consultants aren't really trained for fashion matters, but I hope I was at least a little bit of help to you.";
-		close;
-	}
-}
-
-geffen_in,109,72,2	script	Monster Scholar	90,{
-	mes "[Estheres]";
-	mes "Hello, I'm the resident expert of Monsterology here in Geffen. Is there anything in particular that you're curious about?";
-	next;
-	switch(select("Monsters in the Area.:Recent Monster News.:Era of Monsters:Jellopy Theory.")) {
-	case 1:
-		mes "[Estheres]";
-		mes "Well, as you may already know, since Wizards and Mages train in Geffen, monsters tend to stay away from the city. So tired adventurers are welcome to rest here.";
-		next;
-		mes "[Estheres]";
-		mes "Still, if you want to seek out strong monsters, you can cross the bridge to the West and fight Kobolds.";
-		next;
-		mes "[Estheres]";
-		if (BaseLevel > 40)
-			mes "You look strong enough for that kind of challenge. But if you see anyone more reckless cross the Western bridge, you might want to give them a warning.";
-		else
-			mes "Um, but if you're planning to go there, you better not go alone. I really recommend that you be well prepared if you're gonna fight those kinds of monsters.";
-		break;
-	case 2:
-		mes "[Estheres]";
-		mes "Recent news?";
-		mes "Well, the Juno Monster Museum is now open to the public. They have a fascinating exhibit and various monsters are now on display!";
-		next;
-		mes "[Estheres]";
-		mes "I mean, I've read about all sorts of monsters in the Prontera and Juno Libraries, and encountered a few in the wild, but now I get a chance to see some strong monsters in real life!";
-		next;
-		mes "[Estheres]";
-		mes "What's also exciting is the exploration achieved by you adventurers for the Rune-Midgarts Kingdom.";
-		next;
-		mes "[Estheres]";
-		mes "When a new land is discovered, there are usually unique monsters that are indigenous to that area.";
-		next;
-		mes "[Estheres]";
-		mes "So new monsters are basically being discovered all the time! The variety of creatures that roam this world is really quite fascinating.";
-		break;
-	case 3:
-		mes "[Estheres]";
-		mes "The truth is that monsters have existed since ancient times. The Era of Monsters was when the power of the monsters was at its peak.";
-		next;
-		mes "[Estheres]";
-		mes "They've plagued humans for a long time, but were completely annihilated in a great war between mankind and the monsters.";
-		next;
-		mes "[Estheres]";
-		mes "However, as the balance of nature has changed, the monsters have inevitably returned. Not too many people know this, but most monsters were gentle creatures at one time. It's sad, really...";
-		break;
-	case 4:
-		mes "[Estheres]";
-		mes "Ah yes, Jellopy.";
-		mes "It seems that almost every monster around is composed of Jellopy. But is it just a crystallization made by some monsters, or is it... More?";
-		next;
-		mes "[Estheres]";
-		mes "From our research of ancient monsters and studies of recently discovered monsters, it seems that that traces of Jellopy cannot be found in stronger beasts.";
-		next;
-		mes "[Estheres]";
-		mes "Still, may of us believe that there might be some relation to Jellopy and monsters, although it may be hard to believe that there is any.";
-		next;
-		mes "[Estheres]";
-		mes "It's possible that Jellopy may be linked to a monster's personality and strength. So, if you mixed Jellopy with something, you'd create a stronger monster.";
-		next;
-		mes "[Estheres]";
-		mes "Of course, doing that kind of experimentation just seems dangerous. You might be able to unleash some really scary monsters into the world...";
-		break;
-	}
-	close;
-}
-
-// Lvl 4 weapon quest related NPC ------------------------------------------------------
-
-geffen,203,146,5	script	Citizen	97,{
-	mes "[Citizen]";
-	mes "There was a skillful weapon smith";
-	mes "in Al De Baran who had 4 sons.";
-	mes "Unfortunately he lost all of his sons";
-	mes "while developing a powerful weapon.";
-	mes "The father survived alone from the tragedy.";
-	next;
-	mes "[Citizen]";
-	mes "How sad it will be for the father...";
-	mes "Because of the incident, the weapon smith";
-	mes "retired from his work and hid himself somewhere.";
-	mes "After that, no one could ever see";
-	mes "the powerful weapon that he and his sons were developing.";
-	next;
-	mes "[Citizen]";
-	mes "I don't think that 4 sons of him";
-	mes "went to the heaven with the anxiety.";
-	close;
-}
+// Lojas de Geffen
+//============================================================
+shop	Item Shop#geffen	-1,501:1000,502:500,503:500,504:300,505:300,506:300,545:1000,546:1000,713:300,714:300,715:300,716:300,717:300,718:300,719:300,720:300
+shop	Weapon Shop#geffen	-1,1301:5000,1302:5000,1303:5000,1304:5000,1305:5000,1306:5000,1307:5000,1308:5000,1309:5000,1310:5000,1311:5000,1312:5000,1313:5000,1314:5000,1315:5000,1316:5000,1317:5000,1318:5000,1319:5000,1320:5000,1321:5000,1322:5000,1323:5000,1324:5000,1325:5000,1326:5000,1327:5000,1328:5000,1329:5000,1328:5000,1329:5000,1330:5000,1331:5000,1332:5000,1333:5000,1334:5000,1335:5000,1336:5000,1337:5000,1338:5000,1339:5000,1340:5000,1341:5000,1342:5000,1343:5000,1344:5000,1345:5000,1346:5000,1347:5000,1348:5000,1349:5000,1350:5000,1351:5000,1352:5000,1353:5000,1354:5000,1355:5000,1356:5000,1357:5000,1358:5000,1359:5000,1359:5000,1360:5000,1361:5000,1362:5000,1363:5000,1364:5000,1365:5000,1366:5000,1367:5000,1368:5000,1369:5000,1370:5000,1371:5000,1372:5000,1373:5000,1374:5000,1374:5000,1375:5000,1376:5000,1377:5000,1378:5000,1379:5000,1379:5000,1380:5000,1381:5000,1382:5000,1383:5000,1384:5000,1385:5000,1386:5000,1387:5000,1388:5000,1389:5000,1390:5000,1391:5000,1392:5000,1393:5000,1394:5000,1394:5000,1395:5000,1396:5000,1397:5000,1398:5000,1399:5000,1400:5000,1401:5000,1402:5000,1403:5000,1404:5000,1405:5000,1406:5000,1406:5000,1407:5000,1408:5000,1409:5000,1410:5000,1411:5000,1412:5000,1413:5000,1414:5000,1415:5000,1416:5000,1417:5000,1418:5000,1419:5000,1420:5000,1421:5000,1422:5000,1423:5000,1424:5000,1425:5000,1426:5000,1427:5000,1428:5000,1429:5000,1430:5000,1431:5000,1432:5000,1433:5000,1434:5000,1435:5000,1436:5000,1436:5000,1437:5000,1438:5000,1439:5000,1439:5000,1440:5000,1441:5000,1442:5000,1443:5000,1444:5000,1445:5000,1446:5000,1447:5000,1448:5000,1449:5000,1450:5000,1451:5000,1452:5000,1453:5000,1454:5000,1455:5000,1456:5000,1457:5000,1458:5000,1459:5000,1460:5000,1461:5000,1462:5000,1463:5000,1464:5000,1465:5000,1466:5000,1467:5000,1468:5000,1469:5000,1470:5000,1471:5000,1472:5000,1473:5000,1474:5000,1475:5000,1476:5000,1477:5000,1478:5000,1479:5000,1479:5000,1480:5000,1481:5000,1482:5000,1483:5000,1484:5000,1485:5000,1485:5000,1486:5000,1487:5000,1488:5000,1489:5000,1490:5000,1491:5000,1492:5000,1493:5000,1493:5000,1494:5000,1495:5000,1496:5000,1497:5000,1498:5000,1499:5000,1500:5000
+shop	Armor Shop#geffen	-1,2101:5000,2102:5000,2103:5000,2104:5000,2105:5000,2106:5000,2107:5000,2108:5000,2109:5000,2110:5000,2111:5000,2112:5000,2113:5000,2114:5000,2115:5000,2116:5000,2117:5000,2118:5000,2119:5000,2120:5000,2121:5000,2122:5000,2123:5000,2124:5000,2125:5000,2126:5000,2127:5000,2128:5000,2129:5000,2130:5000,2131:5000,2131:5000,2132:5000,2133:5000,2134:5000,2134:5000,2135:5000,2136:5000,2137:5000,2138:5000,2139:5000,2140:5000,2141:5000,2142:5000,2143:5000,2144:5000,2145:5000,2146:5000,2147:5000,2148:5000,2149:5000,2150:5000,2151:5000,2152:5000,2153:5000,2154:5000,2155:5000,2156:5000,2157:5000,2158:5000,2159:5000,2160:5000,2161:5000,2161:5000,2162:5000,2163:5000,2164:5000,2165:5000,2166:5000,2167:5000,2168:5000,2169:5000,2170:5000,2171:5000,2172:5000,2173:5000,2174:5000,2175:5000,2176:5000,2177:5000,2178:5000,2179:5000,2180:5000,2181:5000,2182:5000,2183:5000,2184:5000,2185:5000,2186:5000,2187:5000,2188:5000,2189:5000,2190:5000,2191:5000,2192:5000,2193:5000,2194:5000,2195:5000,2196:5000,2197:5000,2198:5000,2199:5000,2200:5000,2201:5000,2202:5000,2203:5000,2204:5000,2205:5000,2206:5000,2207:5000,2208:5000,2209:5000,2210:5000,2211:5000,2212:5000,2213:5000,2214:5000,2215:5000,2216:5000,2117:5000,2118:5000,2119:5000,2120:5000,2121:5000,2121:5000,2122:5000,2123:5000,2124:5000,2125:5000,2126:5000,2127:5000,2128:5000,2129:5000,2130:5000,2131:5000,2132:5000,2133:5000,2134:5000,2135:5000,2135:5000,2136:5000,2137:5000,2138:5000,2139:5000,2140:5000,2141:5000,2142:5000,2143:5000,2144:5000,2145:5000,2146:5000,2147:5000,2148:5000,2149:5000,2150:5000,2151:5000,2152:5000,2153:5000,2154:5000,2155:5000,2156:5000,2157:5000,2158:5000,2159:5000,2160:5000,2161:5000,2162:5000,2163:5000,2164:5000,2165:5000,2166:5000,2167:5000,2168:5000,2169:5000,2170:5000,2171:5000,2172:5000,2173:5000,2174:5000,2175:5000,2176:5000,2177:5000,2178:5000,2179:5000,2180:5000,2181:5000,2182:5000,2183:5000,2184:5000,2185:5000,2186:5000,2187:5000,2188:5000,2189:5000,2190:5000,2191:5000,2192:5000,2193:5000,2194:5000,2195:5000,2196:5000,2197:5000,2198:5000,2199:5000,2200:5000,2201:5000,2202:5000,2203:5000,2204:5000,2205:5000,2206:5000,2207:5000,2208:5000,2209:5000,2210:5000,2211:5000,2212:5000,2213:5000,2214:5000,2215:5000,2216:5000,2217:5000,2218:5000,2219:5000,2220:5000,2221:5000,2222:5000,2223:5000,2224:5000,2225:5000,2226:5000,2227:5000,2228:5000,2229:5000,2230:5000,2231:5000,2232:5000,2233:5000,2234:5000,2235:5000,2236:5000,2237:5000,2238:5000,2239:5000,2240:5000,2241:5000,2242:5000,2243:5000,2244:5000,2245:5000,2246:5000,2247:5000,2248:5000,2249:5000,2250:5000,2251:5000,2252:5000,2253:5000,2254:5000,2255:5000,2256:5000,2257:5000,2258:5000,2259:5000,2260:5000,2261:5000,2262:5000,2263:5000,2264:5000,2265:5000,2266:5000,2267:5000,2268:5000,2269:5000,2270:5000,2271:5000,2272:5000,2273:5000,2274:5000,2275:5000,2276:5000,2277:5000,2278:5000,2279:5000,2280:5000,2281:5000,2282:5000,2283:5000,2284:5000,2285:5000,2286:5000,2287:5000,2288:5000,2288:5000,2289:5000,2290:5000,2291:5000,2292:5000,2293:5000,2294:5000,2295:5000,2296:5000,2296:5000,2297:5000,2298:5000,2299:5000,2300:5000
+shop	Tool Shop#geffen	-1,999:50,713:300,714:300,715:300,716:300,717:300,718:300,719:300,720:300,721:300,722:300,723:300,724:300,725:300,726:300,727:300,728:300,729:300,730:300,731:300,732:300,733:300,734:300,735:300,736:300,737:300,738:300,739:300,740:300,741:300,742:300,743:300,744:300,745:300,746:300,747:300,748:300,749:300,750:300,751:300,752:300,753:300,754:300,755:300,756:300,757:300,758:300,759:300,760:300,761:300,762:300,763:300,764:300,765:300,766:300,767:300,768:300,769:300,770:300,771:300,772:300,773:300,773:300,774:300,775:300,776:300,777:300,778:300,779:300,780:300,781:300,782:300,783:300,784:300,785:300,786:300,787:300,788:300,789:300,790:300,791:300,792:300,793:300,794:300,795:300,796:300,797:300,798:300,799:300,800:300,801:300,802:300,803:300,804:300,805:300,806:300,807:300,808:300,809:300,810:300,811:300,812:300,813:300,814:300,815:300,816:300,817:300,818:300,819:300,820:300,821:300,822:300,823:300,824:300,825:300,826:300,827:300,828:300,829:300,830:300,831:300,832:300,833:300,834:300,835:300,836:300,837:300,838:300,839:300,840:300,841:300,842:300,843:300,844:300,845:300,846:300,847:300,848:300,849:300,850:300,851:300,852:300,853:300,854:300,855:300,856:300,857:300,858:300,859:300,860:300,861:300,862:300,863:300,864:300,865:300,866:300,867:300,868:300,869:300,870:300,871:300,872:300,873:300,874:300,875:300,876:300,877:300,878:300,879:300,880:300,881:300,882:300,883:300,884:300,885:300,886:300,887:300,888:300,889:300,890:300,891:300,892:300,893:300,894:300,895:300,896:300,897:300,898:300,899:300,900:300,901:300,902:300,903:300,904:300,905:300,906:300,907:300,908:300,909:300,910:300,911:300,912:300,913:300,914:300,914:300,915:300,916:300,917:300,918:300,919:300,920:300,921:300,922:300,923:300,924:300,925:300,926:300,927:300,928:300,929:300,930:300,931:300,932:300,933:300,934:300,935:300,936:300,937:300,938:300,939:300,940:300,941:300,942:300,943:300,944:300,945:300,946:300,947:300,948:300,949:300,950:300,951:300,952:300,953:300,954:300,954:300,955:300,956:300,957:300,958:300,959:300,960:300,961:300,962:300,963:300,964:300,965:300,966:300,967:300,968:300,969:300,970:300,971:300,972:300,973:300,974:300,975:300,976:300,977:300,978:300,979:300,980:300,981:300,982:300,983:300,984:300,985:300,986:300,987:300,988:300,989:300,990:300,991:300,992:300,993:300,994:300,995:300,996:300,997:300,998:300,999:300
+shop	Bar#geffen	-1,506:500,512:500,513:500,515:500,516:500,517:500,518:500,519:500,520:500,521:500,522:500,523:500,524:500,525:500,526:500,527:500,528:500,529:500,529:500,530:500,531:500,532:500,533:500,534:500,534:500,535:500,536:500,537:500,538:500,539:500,540:500,541:500,542:500,543:500,544:500,545:500,546:500,547:500,548:500,549:500,550:500,551:500,552:500,553:500,554:500,555:500,556:500,557:500,558:500,559:500,560:500,561:500,562:500,563:500,564:500,565:500,566:500,567:500,568:500,569:500,570:500,571:500,572:500,573:500,574:500,575:500,576:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,639:500,639:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,667:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,703:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500,721:500,722:500,723:500,724:500,725:500,726:500,727:500,728:500,729:500,730:500,731:500,732:500,733:500,734:500,735:500,736:500,737:500,738:500,739:500,740:500,741:500,742:500,743:500,744:500,745:500,746:500,747:500,748:500,749:500,750:500,751:500,752:500,753:500,754:500,755:500,756:500,577:500,578:500,579:500,580:500,581:500,582:500,583:500,584:500,585:500,586:500,587:500,588:500,589:500,589:500,590:500,591:500,592:500,593:500,594:500,595:500,596:500,597:500,598:500,599:500,600:500,601:500,602:500,603:500,604:500,605:500,606:500,607:500,608:500,609:500,610:500,611:500,612:500,613:500,614:500,615:500,616:500,617:500,618:500,619:500,620:500,621:500,622:500,623:500,624:500,625:500,626:500,627:500,628:500,629:500,630:500,631:500,632:500,633:500,634:500,635:500,636:500,637:500,638:500,638:500,640:500,641:500,642:500,643:500,644:500,645:500,646:500,647:500,648:500,649:500,650:500,651:500,652:500,653:500,654:500,655:500,656:500,657:500,658:500,659:500,660:500,661:500,662:500,663:500,664:500,665:500,666:500,668:500,669:500,670:500,671:500,672:500,673:500,674:500,675:500,676:500,677:500,678:500,679:500,680:500,681:500,682:500,683:500,684:500,685:500,686:500,687:500,688:500,689:500,690:500,691:500,692:500,693:500,694:500,695:500,696:500,696:500,697:500,698:500,699:500,700:500,701:500,702:500,704:500,705:500,706:500,707:500,708:500,709:500,710:500,711:500,712:500,713:500,714:500,715:500,716:500,717:500,718:500,719:500,720:500
