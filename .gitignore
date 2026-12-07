@@ -1,0 +1,90 @@
+# brAthena - Build artifacts and local files
+
+# Build directories
+build_*/
+*/build/
+*/Build/
+*.sln
+*.vcxproj*
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.aps
+*.ncb
+*.opt
+*.plg
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+*.cmake
+Makefile
+*.make
+*.ninja
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.obj
+*.o
+*.exp
+*.ilk
+*.pdb
+*.idb
+*.pch
+*.ipch
+*.aps
+*.res
+*.rc
+*.manifest
+
+# Install directories
+install/
+*/install/
+
+# Runtime files (generated)
+conf/import/
+conf/msg_conf/import/
+db/import/
+log/
+*.log
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary
+temp_*/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Package
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Local config
+.env
+.env.local
+local/
+
+# Model-specific (optional - uncomment to ignore model builds)
+# models/*/conf/import/
+# models/*/conf/msg_conf/import/
+# models/*/db/import/

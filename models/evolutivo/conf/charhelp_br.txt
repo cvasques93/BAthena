@@ -1,0 +1,170 @@
+===========================================
+    COMANDOS DE GM - brAthena Brasil
+===========================================
+
+COMANDOS DE MOVIMENTAÇÃO:
+-------------------------
+@warp <mapa> <x> <y>    - Teleporta para coordenadas
+@warp <mapa>            - Teleporta para mapa (centro)
+@go <cidade>            - Teleporta para cidade principal
+@jump <0-7>             - Pula para direção
+@recall <char>          - Traz jogador até você
+@summon <char>          - Teleporta você até o jogador
+
+COMANDOS DE ITENS:
+------------------
+@item <id> <qtd>        - Cria item
+@item2 <id> <qtd> <ref> <attr> <c1> <c2> <c3> <c4> - Item customizado
+@itemlist <nome>        - Busca ID do item
+@mi <item>              - Info detalhada do item
+@delitem <id> <qtd>     - Remove item do inventário
+@clearinventory         - Limpa inventário
+@clearstorage           - Limpa armazém
+@clearcart              - Limpa carrinho
+
+COMANDOS DE PERSONAGEM:
+-----------------------
+@lvup <qtd>             - Sobe level base
+@joblvup <qtd>          - Sobe level job
+@stat <str|agi|vit|int|dex|luk> <valor> - Ajusta status
+@reset                  - Reset status/skills
+@skill <id> <lv>        - Adiciona habilidade
+@skilltree              - Abre árvore de skills
+@allskills              - Todas skills max
+@job <id>               - Muda classe
+@change <sex>           - Muda sexo
+@hairstyle <id> <cor>   - Muda cabelo
+@haircolor <cor>        - Muda cor do cabelo
+@clothcolor <cor>       - Muda cor da roupa
+@option <opt>           - Opções visuais
+@speed <valor>          - Velocidade de movimento
+@disguise <id>          - Disfarce de monstro/NPC
+@undisguise             - Remove disfarce
+@size <valor>           - Tamanho do sprite
+@hp <valor>             - Define HP
+@sp <valor>             - Define SP
+@zeny <valor>           - Define Zeny
+
+COMANDOS DE MONSTROS:
+---------------------
+@spawn <id> <qtd>       - Spawna monstro
+@spawn2 <mapa> <id> <qtd> <x> <y> - Spawna em mapa
+@killmonster <mapa>     - Mata todos monstros do mapa
+@mobinfo <id>           - Info do monstro
+@mobsearch <nome>       - Busca monstro
+@mvpon <mapa>           - Ativa MVP no mapa
+@mvpout <mapa>          - Remove MVP do mapa
+
+COMANDOS DE MAPA:
+-----------------
+@mapinfo                - Info do mapa atual
+@mapmove <mapa>         - Move todos para mapa
+@cleanmap               - Limpa itens do chão
+@mapflag <flag> <on/off> - Configura mapflag
+
+COMANDOS DE JOGADORES:
+----------------------
+@who                    - Lista jogadores online
+@whogm                  - Lista GMs online
+@where <char>           - Localiza jogador
+@kick <char>            - Expulsa jogador
+@ban <char> <tempo>     - Bane jogador (minutos, 0=perm)
+@unban <char>           - Desbane jogador
+@jail <char> <tempo>    - Prende jogador
+@unjail <char>          - Solta jogador
+@mute <char> <tempo>    - Silencia jogador
+@unmute <char>          - Remove silêncio
+@charinfo <char>        - Info do personagem
+@showexp <char>         - Mostra EXP do jogador
+@showzeny <char>        - Mostra Zeny do jogador
+
+COMANDOS DE BROADCAST:
+----------------------
+@broadcast <msg>        - Anúncio global (amarelo)
+@localbroadcast <msg>   - Anúncio no mapa (azul)
+@announce <msg>         - Anúncio global (laranja)
+@mapannounce <msg>      - Anúncio no mapa (verde)
+
+COMANDOS DE ADMINISTRAÇÃO:
+--------------------------
+@reloadatcommand        - Recarrega atcommands
+@reloaditemdb           - Recarrega item_db
+@reloadmobdb            - Recarrega mob_db
+@reloadskilldb          - Recarrega skill_db
+@reloadscript           - Recarrega scripts NPC
+@reloadbattleconf       - Recarrega battle.conf
+@reloadevents           - Recarrega eventos
+@saveall                - Salva todos personagens
+@shutdown <min>         - Desliga servidor
+@uptime                 - Tempo ligado
+@memory                 - Uso de memória
+
+COMANDOS DE EVENTOS:
+--------------------
+@event <nome> on/off    - Liga/desliga evento
+@set <var> <valor>      - Define variável global
+@setmap <mapa> <var> <v> - Variável de mapa
+@donpcevent <npc>::<label> - Chama evento NPC
+
+COMANDOS DE GUILD/PARTY:
+------------------------
+@guildcreate <nome> <mestre> - Cria guild
+@guilddelete <id>            - Deleta guild
+@guildlevel <id> <lv>        - Muda level da guild
+@partycreate <nome> <lider>  - Cria party
+@partydelete <id>            - Deleta party
+
+COMANDOS DE WOe:
+----------------
+@woe <on/off>           - Liga/desliga WoE
+@agitstart              - Inicia WoE
+@agitend                - Finaliza WoE
+@agitstart2             - Inicia WoE 2.0
+@agitend2               - Finaliza WoE 2.0
+
+COMANDOS DIVERSOS:
+------------------
+@refresh                - Atualiza sprite
+@block <char>           - Bloqueia personagem
+@unblock <char>         - Desbloqueia
+@nuke                   - Mata todos no mapa
+@raise <char>           - Ressuscita
+@heal <char>            - Cura HP/SP
+@respawnguild <id>      - Ressuscita guild
+@respawnguildall        - Ressuscita todas guilds
+@monsterignore <on/off> - Ignora monstros
+@itemmove <on/off>      - Move itens no chão
+@autoloot <id> <rate>   - Auto loot
+@autoloot2 <type> <rate> - Auto loot tipo
+@noask <on/off>         - Sem confirmação trade/party
+@showdelay <on/off>     - Mostra delay skills
+@showexp <on/off>       - Mostra ganho de EXP
+@showzeny <on/off>      - Mostra ganho de Zeny
+@showskill <on/off>     - Mostra skill usada
+@cam <on/off>           - Câmera livre
+@night <on/off>         - Modo noite
+@snow <on/off>          - Neve
+@fog <on/off>           - Neblina
+@sakura <on/off>        - Cerejeira
+@leaves <on/off>        - Folhas
+@clouds <on/off>        - Nuvens
+@clouds2 <on/off>       - Nuvens 2
+
+-------------------------------------------
+Níveis de Acesso (groups.yml):
+-------------------------------------------
+99 = Super Admin (todos comandos)
+90 = Admin
+60 = Head GM
+30 = GM
+10 = Suporte
+0  = Jogador
+
+-------------------------------------------
+DICAS:
+-------------------------------------------
+• Use @help <comando> para ajuda específica
+• Tab completa nomes de jogadores/mapas/itens
+• @warp aceita nomes parciais de mapas
+• @item aceita nomes parciais de itens
+• Logs de GM em: log/gm.log

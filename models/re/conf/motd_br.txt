@@ -1,0 +1,60 @@
+===========================================
+        brAthena Brasil - OldTimes
+===========================================
+
+Bem-vindo ao servidor brAthena Brasil!
+
+Este é um servidor CLASSICO PRE-RENEWAL
+(Episódios 1-10, sem classes transcendentais)
+
+-------------------
+INFORMACOES IMPORTANTES:
+-------------------
+• Max Level: 99/50 (Sem Transcendentes)
+• Classes: Novato, 1ª Classe (6), 2ª Classe (12)
+• Taxas: 10x EXP / 10x Drop (ajustável)
+• Sem renovação de fórmulas
+
+-------------------
+COMANDOS ÚTEIS:
+-------------------
+@help ou @h - Lista de comandos
+@go <cidade> - Teleporte rápido
+@warp <mapa> <x> <y> - Teleporte coordenado
+@storage - Abre armazém
+@cart - Abre carrinho
+@autotrade - Venda automática (offline)
+@request <msg> - Chama GM
+@whogm - GMs online
+@time - Hora do servidor
+@rate - Taxas do servidor
+@mi <item> - Info do item
+@mb <monstro> - Info do monstro
+@skill <id> - Info da habilidade
+
+-------------------
+REGRAS:
+-------------------
+1. Respeite todos os jogadores
+2. Não use bots/macros/cheats
+3. Não venda contas/itens por dinheiro real
+4. Não faça spam/flood no chat
+5. Denuncie bugs/exploits aos GMs
+
+-------------------
+SUPORTE:
+-------------------
+Discord: discord.gg/seuservidor
+Site: www.seuservidor.com.br
+Email: suporte@seuservidor.com.br
+
+-------------------
+EQUIPE brAthena:
+-------------------
+Admin: [Seu Nome]
+GMs: [Lista de GMs]
+Devs: [Lista de Devs]
+
+===========================================
+   Divirta-se no mundo de Rune-Midgarts!
+===========================================
