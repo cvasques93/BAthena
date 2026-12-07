@@ -1,5 +1,3 @@
-<img src="doc/logo.png" align="right" height="90" />
-
 # BAthena
 
 ![clang](https://img.shields.io/github/actions/workflow/status/cvasques93/BAthena/build_servers_clang.yml?label=clang%20build&logo=llvm) 
@@ -10,12 +8,9 @@
 ![commit activity](https://img.shields.io/github/commit-activity/w/cvasques93/BAthena) 
 ![GitHub repo size](https://img.shields.io/github/repo-size/cvasques93/BAthena.svg)
 
-> **BAthena** is a Brazilian fork of rAthena featuring **four distinct game models** that can be compiled and run independently, plus an **Evolutivo** seasonal model that cycles through eras. Written in C++, the program is very versatile and provides NPCs, warps and modifications.
+> **BAthena** is a Brazilian fork **based on rAthena** featuring **four distinct game models** that can be compiled and run independently, plus an **Evolutivo** seasonal model that cycles through eras. Written in C++, the program is very versatile and provides NPCs, warps and modifications.
 
 **Project renamed to BAthena** (was brAthena) - Brazilian Athena
-
-[Forum](https://rathena.org/board)|[Discord](https://rathena.org/discord)|[Wiki](https://github.com/rathena/rathena/wiki)|[FluxCP](https://github.com/rathena/FluxCP)
---------|--------|--------|--------
 
 ### 🎮 The Four Models
 
